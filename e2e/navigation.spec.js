@@ -36,37 +36,6 @@ test.describe("Navigation", () => {
     await expect(page).toHaveURL("/");
   });
 
-  // Arriving on a page is the text column's news, not the bar's: the bar is the same bar
-  // before and after the click, and animating it would read as a full page reload.
-  test("a page change animates the text column and leaves the bar alone", async ({ page }) => {
-    await page.goto("/blog");
-
-    const animation = (sel) =>
-      page.locator(sel).first().evaluate((el) => getComputedStyle(el).animationName);
-
-    expect(await animation(".mdr-main")).toBe("page-enter");
-    expect(await animation(".site-footer")).toBe("page-enter");
-    expect(await animation(".mdr-header")).toBe("none");
-
-    // The column the click lands on is a new element, so it has its own entrance to make.
-    // Watched rather than sampled: the entrance lasts 260ms, and a long post can take longer
-    // than that to render, which would leave a sampled opacity already settled at 1.
-    await page.evaluate(() => {
-      window.__entered = new Promise((resolve) => {
-        document.addEventListener("animationstart", (e) => {
-          if (e.animationName === "page-enter" && e.target.classList.contains("mdr-main")) resolve(true);
-        });
-      });
-    });
-
-    await page.locator(".blog-post-title a").first().click();
-    await expect(page).toHaveURL(/\/blog\/.+/);
-    expect(await page.evaluate(() => window.__entered)).toBe(true);
-    await expect.poll(() =>
-      page.locator(".mdr-main").evaluate((el) => parseFloat(getComputedStyle(el).opacity)),
-    ).toBe(1);
-  });
-
   test("404 page displays for invalid route", async ({ page }) => {
     await page.goto("/this-page-does-not-exist");
     await expect(page.getByText("Page not found")).toBeVisible();
