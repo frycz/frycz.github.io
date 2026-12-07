@@ -26,6 +26,8 @@ The concrete examples are intentionally simple are not ready for production use,
 
 Treat the architecture presented here as a starting point. Production-ready agents can be built on top of its concepts rather that starting from the beginning.
 
+The code in this article is kept short on purpose. A fuller Python implementation of the same architecture is in the [modular-agents](https://github.com/frycz/modular-agents) repository: the same components under the same names, with streaming, cancellation, persistence and more examples. Its interfaces are richer than the ones shown here, so the snippets from this article do not run against it unchanged. The README [lists the differences](https://github.com/frycz/modular-agents#from-the-article-to-the-package).
+
 Here are the libraries that I took inspiration from when working on the article: [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/), [Google ADK](https://adk.dev/), [Pydantic AI](https://pydantic.dev/docs/ai/overview/), [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) and [LangChain](https://docs.langchain.com/oss/python/langchain/overview).
 
 ## 1. The core idea
@@ -620,7 +622,7 @@ body = {
 print(adapter.decode(body))
 ```
 
-The adapter in the code also converts images and documents, keeps the original wire form of thinking blocks so that they can be sent back unchanged, and decodes streamed responses.
+The adapter in [modular-agents](https://github.com/frycz/modular-agents/blob/main/src/modular_agents/composites/model/anthropic_adapter.py) also converts images and documents, keeps the original wire form of thinking blocks so that they can be sent back unchanged, and decodes streamed responses.
 
 ### Transport
 
@@ -671,7 +673,7 @@ body = {
 print(asyncio.run(transport.send(body)))
 ```
 
-The transport in the code also streams responses as server-sent events, supports cancellation and marks rate limits, overload and network failures as retryable.
+The transport in modular-agents also streams responses as server-sent events, supports cancellation and marks rate limits, overload and network failures as retryable.
 
 ### Endpoint
 
@@ -942,7 +944,7 @@ model = EndpointModel(
 print(asyncio.run(model.complete(prompt)))
 ```
 
-The prices are the Claude Opus 5.5 prices per million input and output tokens at the time of writing. In the code, `EndpointModel` also runs each call through a scheduler, which limits the number of concurrent calls to the endpoint and retries transient failures.
+The prices are the Claude Opus 5.5 prices per million input and output tokens at the time of writing. In modular-agents, `EndpointModel` also runs each call through a scheduler, which limits the number of concurrent calls to the endpoint and retries transient failures.
 
 ## 4. Tools
 
@@ -3904,6 +3906,8 @@ flowchart TB
 
 *Graph 13: The home assistant reused as a tool of a larger agent.*
 
+The same home assistant, built from the components of the modular-agents package, is explained step by step in [this tutorial](https://frycz.github.io/modular-agents/tutorials/home-assistant/). The repository has [more examples](https://github.com/frycz/modular-agents#running-the-examples), including a research team of two agents and a tree of agents that operate simulated devices.
+
 ## 10. Principles
 
 - Each component exposes a narrow interface and depends only on the shared data and on the interfaces of other components.
@@ -3913,4 +3917,4 @@ flowchart TB
 
 ## 11. Not covered here
 
-These topics are developed in separate documents: scheduling and rate limits shared by many agents, a model registry and routing between models, persistence of runs, messages that arrive while a run is going, cancellation, and starting and closing components that hold connections or processes.
+These topics are left out of the article: scheduling and rate limits shared by many agents, persistence of runs, messages that arrive while a run is going, cancellation, and starting and closing components that hold connections or processes. All of them are implemented in [modular-agents](https://github.com/frycz/modular-agents) and described in its [documentation](https://frycz.github.io/modular-agents/). A model registry and routing between models are not covered there either.
