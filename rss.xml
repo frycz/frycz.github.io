@@ -1,10 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Adam Sawicki]]></title><description><![CDATA[Building reliable systems.]]></description><link>http://github.com/dylang/node-rss</link><generator>GatsbyJS</generator><lastBuildDate>Sun, 06 Dec 2026 14:46:22 GMT</lastBuildDate><item><title><![CDATA[Modular Agent Architecture]]></title><description><![CDATA[The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own.]]></description><link>https://frycz.github.io/blog/modular-agent</link><guid isPermaLink="false">https://frycz.github.io/blog/modular-agent</guid><pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;This document presents a modular architecture for LLM agents: the components an agent consists of, the interfaces between them and how they work together.&lt;/p&gt;
-&lt;p&gt;The goal is to build agents from ready-made blocks. A new agent is made by replacing, adding or removing components. Swapping a hosted model for a local one, giving an agent a new tool or putting a permission check in front of its tools must each be a change to one component, with the rest of the agent untouched.&lt;/p&gt;
-&lt;p&gt;Only the essential components are covered here. Each of them is developed in more detail in separate documents.&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Adam Sawicki]]></title><description><![CDATA[Building reliable systems.]]></description><link>http://github.com/dylang/node-rss</link><generator>GatsbyJS</generator><lastBuildDate>Mon, 07 Dec 2026 08:26:20 GMT</lastBuildDate><item><title><![CDATA[Modular Agent Architecture]]></title><description><![CDATA[The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own.]]></description><link>https://frycz.github.io/blog/modular-agent</link><guid isPermaLink="false">https://frycz.github.io/blog/modular-agent</guid><pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;AI agents are simple. Frighteningly simple I would say. &lt;strong&gt;They can be built with a few basic components that communicate via clean interfaces&lt;/strong&gt;. In this article, I will show you how AI agents work, what building blocks an agent can be composed of, and then we will build a fully functional agent from these blocks. Each example works on its own, there are no external libraries nor tools used. At the end you will find a full working example.&lt;/p&gt;
+&lt;p&gt;Hera are are the assumptions that will help us prepare proper components:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Agents are built from ready-made blocks.&lt;/li&gt;
+&lt;li&gt;A new agent can made by replacing, adding or removing components from an existing agent.&lt;/li&gt;
+&lt;li&gt;Adding, removing or changing one functionality (eg.: changing an LLM provider or adding a new tool) must be scoped to a single component, with the rest of the agent untouched.&lt;/li&gt;
+&lt;/ol&gt;
 &lt;p&gt;The architecture is technology agnostic. Interfaces are written in Python only as an example notation, and any language with types and interfaces can express them. Each interface is followed by a small fake example. Every code block runs on its own when pasted into a Python console: the definitions it needs from earlier sections are included in a folded part at its top.&lt;/p&gt;
+&lt;h2&gt;0. Before we start&lt;/h2&gt;
+&lt;p&gt;What to expect: the article shows concepts for educational purposes only. Yet, the overall architecture is very close to what exisiting Agent SDKs implement.&lt;/p&gt;
+&lt;p&gt;The concrete examples are intentionally simple are not ready for production use, the goal is to understand how AI agents work under the hood. Once you understand them, you will recognise the same components in production-ready solutions: skills, tool calls, memory, agents spawning, context compaction, sandboxes and more.&lt;/p&gt;
+&lt;p&gt;Treat the architecture presented here as a starting point. Production-ready agents can be built on top of its concepts rather that starting from the beginning.&lt;/p&gt;
+&lt;p&gt;Here are the libraries that I took inspiration from when working on the article: &lt;a href=&quot;https://code.claude.com/docs/en/agent-sdk/overview&quot;&gt;Claude Agent SDK&lt;/a&gt;, &lt;a href=&quot;https://openai.github.io/openai-agents-python/&quot;&gt;OpenAI Agents SDK&lt;/a&gt;, &lt;a href=&quot;https://adk.dev/&quot;&gt;Google ADK&lt;/a&gt;, &lt;a href=&quot;https://pydantic.dev/docs/ai/overview/&quot;&gt;Pydantic AI&lt;/a&gt;, &lt;a href=&quot;https://docs.langchain.com/oss/python/langgraph/overview&quot;&gt;LangGraph&lt;/a&gt; and &lt;a href=&quot;https://docs.langchain.com/oss/python/langchain/overview&quot;&gt;LangChain&lt;/a&gt;.&lt;/p&gt;
 &lt;h2&gt;1. The core idea&lt;/h2&gt;
 &lt;p&gt;An agent is a model run in a loop.&lt;/p&gt;
-&lt;p&gt;The model reads the conversation so far and decides what to do next: answer, or ask for a tool to be used. The harness runs the loop: it sends the conversation to the model, executes the tools the model asks for, adds the results to the conversation and asks the model again. The tools are what the agent can do beyond producing text: run commands, read files, call services, operate devices.&lt;/p&gt;
+&lt;p&gt;The model reads the current conversation and decides what to do next: answer, or ask for a tool to be used. The harness runs the loop: it sends the conversation to the model, executes the tools the model asks for, adds the results to the conversation and asks the model again. The tools are what the agent can do beyond producing text: run commands, read files, call services, operate devices.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&quot;language-mermaid&quot;&gt;%%{init: {&quot;themeCSS&quot;: &quot;.edgeLabel, .edgeLabel p, .labelBkg { background-color: transparent; }&quot;}}%%
 flowchart LR
     Model[&quot;Model&amp;#x3C;br/&gt;decides the next step&quot;]
@@ -39,8 +48,8 @@ flowchart LR
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;&lt;em&gt;Graph 2: A run with one tool call, in two rounds between the harness and the model.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;The model only asks for actions, and the harness carries them out. This split is the basis of the whole architecture: the next sections define the data that flows on the arrows, then each component in turn.&lt;/p&gt;
-&lt;h2&gt;2. The data between components&lt;/h2&gt;
-&lt;p&gt;Components exchange data only: values that carry no behaviour and can be serialized, for example to JSON. No component passes objects with methods or references to its internals to another component. This keeps components independent and makes every exchange possible to log, store and replay.&lt;/p&gt;
+&lt;h2&gt;2. The data sent between components&lt;/h2&gt;
+&lt;p&gt;Components exchange data that carry no behaviour and can be serialized, for example to JSON. No component passes objects with methods or references to its internals to another component. This keeps components independent and makes every exchange possible to log, store and replay.&lt;/p&gt;
 &lt;h3&gt;Conversation&lt;/h3&gt;
 &lt;p&gt;The conversation is a list of messages. Each message has a role, &lt;code&gt;user&lt;/code&gt; for what comes into the agent and &lt;code&gt;assistant&lt;/code&gt; for what the model produced, and a list of content blocks. A content block is one piece of content:&lt;/p&gt;
 &lt;ul&gt;
@@ -95,7 +104,7 @@ for message in conversation:
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Tool results are sent in &lt;code&gt;user&lt;/code&gt; messages, because they come into the agent from outside the model.&lt;/p&gt;
 &lt;h3&gt;Prompt and response&lt;/h3&gt;
-&lt;p&gt;A prompt is what the model receives on one call: the system prompt (the standing instructions that define the agent), the conversation, and the definitions of the tools the model may call. A tool definition tells the model what a tool does and what input it takes.&lt;/p&gt;
+&lt;p&gt;A prompt is what the model receives on a single call: the system prompt (the standing instructions that define the agent), the conversation, and the definitions of the tools the model may call. A tool definition tells the model what a tool does and what input it takes.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;# region Needed from earlier sections
 from dataclasses import dataclass
 from typing import Literal
@@ -229,7 +238,7 @@ response = Response(
 print(response)
 &lt;/code&gt;&lt;/pre&gt;
 &lt;h2&gt;3. Model&lt;/h2&gt;
-&lt;p&gt;The model is a stateless function from a prompt to a response. It keeps no memory between calls, so everything it needs to know must be in the prompt.&lt;/p&gt;
+&lt;p&gt;The model is a stateless function taking a prompt as the input and returning a response. It keeps no memory between calls, so everything it needs to know must be in the prompt.&lt;/p&gt;
 &lt;p&gt;The model can run in different places:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;On a vendor&apos;s servers, accessed through a hosted API.&lt;/li&gt;
@@ -369,7 +378,7 @@ class FakeModel(Model):
 
 print(asyncio.run(FakeModel().complete(prompt)))
 &lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Behind the interface, the model is made of three replaceable parts:&lt;/p&gt;
+&lt;p&gt;Behind the interface, the model is made of three replaceable parts: protocol adapter, transport and endpoint.&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&quot;language-mermaid&quot;&gt;flowchart TB
     Iface[&quot;Model interface&amp;#x3C;br/&gt;complete() / stream()&quot;]
     Adapter[&quot;Protocol adapter&amp;#x3C;br/&gt;translates Prompt and Response to and from the wire format of one API&quot;]
