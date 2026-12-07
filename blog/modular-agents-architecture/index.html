@@ -1,15 +1,15 @@
-<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="ie=edge"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta name="generator" content="Gatsby 4.25.9"/><meta name="description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><meta property="og:type" content="article" data-gatsby-head="true"/><meta property="og:title" content="Modular Agents Architecture — Adam Sawicki" data-gatsby-head="true"/><meta property="og:description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><meta property="og:url" content="https://frycz.github.io/blog/modular-agents-architecture/" data-gatsby-head="true"/><meta property="og:site_name" content="Adam Sawicki — Software Engineer" data-gatsby-head="true"/><meta property="article:published_time" content="2026-11-22" data-gatsby-head="true"/><meta name="twitter:card" content="summary" data-gatsby-head="true"/><meta name="twitter:title" content="Modular Agents Architecture — Adam Sawicki" data-gatsby-head="true"/><meta name="twitter:description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><style data-href="/styles.7db3ca8591013dd5940e.css" data-identity="gatsby-global-css">:root{--font-size:17px;--content-width:75ch;--header-h:0px;--sidebar-w:280px;--toc-w:260px;--font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--font-mono:"SF Mono","SFMono-Regular","JetBrains Mono",Menlo,Monaco,Consolas,ui-monospace,monospace;--font-body:var(--font-ui);--hl-pink:#f472b6;--bg:#fbfbf9;--bg-elev:#f2f2ef;--bg-code:#f0f0ec;--fg:#2b2d31;--fg-strong:#111214;--fg-muted:#6b6f78;--border:#e1e1dc;--accent:#2557c7;--accent-bg:rgba(37,87,199,.1);--mark-bg:rgba(250,204,21,.4);--hit-bg:rgba(250,140,21,.5);--selection-bg:#bcd3ff;--selection-fg:#0a0c0f;--hl-keyword:#8a3ab9;--hl-string:#2e7d32;--hl-number:#c2410c;--hl-comment:#8a8f98;--hl-title:#1d4ed8;--hl-attr:#a16207;--hl-built:#0e7490;--danger:#b91c1c;color-scheme:light}:root[data-content-font=mono]{--font-body:var(--font-mono)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16181d;--bg-elev:#1d2027;--bg-code:#20242c;--fg:#d8dbe2;--fg-strong:#f1f3f7;--fg-muted:#8b919e;--border:#2c313b;--accent:#7aa7ff;--accent-bg:rgba(122,167,255,.14);--mark-bg:rgba(250,204,21,.28);--hit-bg:rgba(250,160,21,.55);--selection-bg:#2a3650;--selection-fg:#eef2f7;--hl-keyword:#c792ea;--hl-string:#a5d6a7;--hl-number:#f78c6c;--hl-comment:#6b7280;--hl-title:#82aaff;--hl-attr:#ffcb6b;--hl-built:#89ddff;--danger:#f87171;color-scheme:dark}}:root[data-theme=dark]{--bg:#16181d;--bg-elev:#1d2027;--bg-code:#20242c;--fg:#d8dbe2;--fg-strong:#f1f3f7;--fg-muted:#8b919e;--border:#2c313b;--accent:#7aa7ff;--accent-bg:rgba(122,167,255,.14);--mark-bg:rgba(250,204,21,.28);--hit-bg:rgba(250,160,21,.55);--selection-bg:#2a3650;--selection-fg:#eef2f7;--hl-keyword:#c792ea;--hl-string:#a5d6a7;--hl-number:#f78c6c;--hl-comment:#6b7280;--hl-title:#82aaff;--hl-attr:#ffcb6b;--hl-built:#89ddff;--danger:#f87171;color-scheme:dark}::selection{background:var(--selection-bg);color:var(--selection-fg)}.markdown-body{color:var(--fg);font-family:var(--font-body);font-size:var(--font-size);line-height:1.7;overflow-wrap:break-word}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{color:var(--fg-strong);line-height:1.25;margin:1.8em 0 .6em;scroll-margin-top:calc(var(--header-h) + 16px)}.markdown-body h1{font-size:1.9em;letter-spacing:-.01em}.markdown-body h2{border-bottom:1px solid var(--border);font-size:1.45em;padding-bottom:.25em}.markdown-body h3{font-size:1.2em}.markdown-body h4{font-size:1.05em}.markdown-body h5,.markdown-body h6{color:var(--fg-muted);font-size:.95em}.markdown-body>:first-child{margin-top:0}.markdown-body .table-wrap,.markdown-body blockquote,.markdown-body ol,.markdown-body p,.markdown-body pre,.markdown-body ul{margin:0 0 1em}.markdown-body ol,.markdown-body ul{padding-left:1.6em}.markdown-body li+li{margin-top:.25em}.markdown-body li>ol,.markdown-body li>ul{margin:.25em 0 0}.markdown-body a{color:var(--accent);text-decoration:none}.markdown-body a:hover{text-decoration:underline}.markdown-body strong{color:var(--fg-strong)}.markdown-body mark{background:var(--mark-bg);border-radius:2px;color:inherit;padding:0 2px}.markdown-body mark.search-hit{background:var(--hit-bg)}.markdown-body mark.search-hit.current{outline:2px solid var(--hit-bg)}.markdown-body sub,.markdown-body sup{line-height:0}.markdown-body blockquote{border-left:3px solid var(--border);color:var(--fg-muted);padding:.2em 1em}.markdown-body hr{border:0;border-top:1px solid var(--border);margin:2em 0}.markdown-body code{background:var(--bg-code);border-radius:4px;font-family:var(--font-mono);font-size:.85em;padding:.12em .35em}:root[data-content-font=mono] .markdown-body :not(pre)>code{font-size:1em}.markdown-body pre{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;line-height:1.5;margin:1.5em 0;overflow-x:auto;padding:14px 16px}.markdown-body pre code{background:none;font-size:.82em;padding:0}.code-block{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;margin:1.5em 0;overflow:hidden}.markdown-body .code-block>pre{border:0;border-radius:0;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.markdown-body .code-block>pre code{white-space:inherit}.code-actions{display:flex;gap:6px;justify-content:flex-end;padding:6px 8px}.code-header{border-bottom:1px solid var(--border)}.code-footer{border-top:1px solid var(--border)}.code-actions button{background:var(--bg-elev);border:1px solid var(--border);border-radius:4px;color:var(--fg-muted);cursor:pointer;font:inherit;font-family:var(--font-ui);font-size:12px;padding:2px 8px}.code-actions button:hover{color:var(--fg-strong)}.code-lang{align-self:center;color:var(--fg-muted);font-family:var(--font-ui);font-size:11px;letter-spacing:.06em;margin-right:auto;text-transform:uppercase}.code-part,.code-region{display:block}.code-region>summary{background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:4px;color:var(--fg-muted);cursor:pointer;display:block;font-style:italic;list-style:none;margin:0 -6px;padding:0 6px;user-select:none}.code-region>summary::-webkit-details-marker{display:none}.code-region>summary:before{content:"▸ ";font-style:normal}.code-region[open]>summary:before{content:"▾ "}.code-region:not([open])>summary:after{content:" (click to expand)"}.code-region>summary:hover{color:var(--fg-strong)}.markdown-body img{border-radius:4px;height:auto;max-width:100%}.markdown-body img.mdr-zoomable{cursor:zoom-in}.table-wrap{overflow-x:auto}.markdown-body table{border-collapse:collapse;font-size:.9em;line-height:1.45}.markdown-body td,.markdown-body th{border:1px solid var(--border);padding:6px 10px;vertical-align:top}.markdown-body th{background:var(--bg-elev);color:var(--fg-strong);text-align:left}.markdown-body tr:nth-child(2n) td{background:color-mix(in srgb,var(--bg-elev) 45%,transparent)}.markdown-body .task-list-item{list-style:none}.markdown-body .task-list-item input{margin:0 .4em 0 -1.3em;vertical-align:middle}.markdown-body .footnotes{color:var(--fg-muted);font-size:.88em}.markdown-body .footnotes-sep{margin-top:3em}.markdown-body .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0}.mermaid-block{margin:2.5em 0}.mermaid-block[data-state=done]{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;padding:20px 16px}.mermaid-block:has(+p>em:only-child){margin-bottom:.6em}.mermaid-block+p:has(>em:only-child){color:var(--fg-muted);font-size:.85em;margin:0 0 2.5em;text-align:center}.mermaid-block[data-state=done] .mermaid-src{display:none}.mermaid-svg{cursor:zoom-in;display:flex;justify-content:center;overflow-x:auto}.mermaid-svg svg{height:auto}.mermaid-error{color:var(--danger);font-family:var(--font-ui);font-size:13px;margin:0 0 6px}.hljs-doctag,.hljs-keyword,.hljs-literal,.hljs-meta .hljs-keyword,.hljs-selector-tag{color:var(--hl-keyword)}.hljs-addition,.hljs-regexp,.hljs-string,.hljs-template-tag{color:var(--hl-string)}.hljs-bullet,.hljs-number,.hljs-symbol{color:var(--hl-number)}.hljs-comment,.hljs-quote{color:var(--hl-comment);font-style:italic}.hljs-function .hljs-title,.hljs-section,.hljs-title,.hljs-title.function_{color:var(--hl-title)}.hljs-attr,.hljs-attribute,.hljs-params,.hljs-property,.hljs-template-variable,.hljs-variable{color:var(--hl-attr)}.hljs-built_in,.hljs-class .hljs-title,.hljs-name,.hljs-selector-class,.hljs-selector-id,.hljs-tag,.hljs-title.class_,.hljs-type{color:var(--hl-built)}.hljs-deletion{color:var(--danger)}.hljs-meta{color:var(--fg-muted)}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.mdr-toc-head{color:var(--fg-muted);font-size:11px;letter-spacing:.08em;margin:0 0 8px 8px;text-transform:uppercase}.mdr-toc-list{font-family:var(--font-ui);font-size:13.5px;line-height:1.35}.mdr-toc-list a{border-left:2px solid transparent;color:var(--fg-muted);display:block;padding:3px 8px;text-decoration:none}.mdr-toc-list a:hover{color:var(--fg-strong)}.mdr-toc-list a.active{border-left-color:var(--accent);color:var(--accent)}.mdr-toc-list a.toc-section{color:var(--fg);font-weight:600;margin-top:10px}.mdr-toc-list a.toc-lvl-2{padding-left:18px}.mdr-toc-list a.toc-lvl-3{font-size:12.5px;padding-left:30px}.mdr-toc-list a.toc-lvl-4{font-size:12.5px;padding-left:42px}.mdr-toc-list a.toc-lvl-5{font-size:12px;padding-left:54px}.mdr-toc-list a.toc-lvl-6{font-size:12px;padding-left:66px}.mdr-toc-empty{color:var(--fg-muted);font-size:13px;padding:6px 8px}.mdr-icon-btn,.mdr-text-btn{background:none;border:1px solid transparent;border-radius:6px;color:var(--fg-muted);cursor:pointer;font-family:var(--font-ui);font-size:16px;height:32px}.mdr-icon-btn{width:32px}.mdr-text-btn{font-size:13px;padding:0 10px}.mdr-icon-btn:hover,.mdr-text-btn:hover{background:var(--bg-elev);color:var(--fg-strong)}.mdr-text-btn.active{background:var(--accent-bg);border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent)}.mdr-popover-wrap{position:relative}.mdr-popover{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:var(--fg);display:flex;flex-direction:column;font-family:var(--font-ui);font-size:13px;gap:12px;padding:14px;position:absolute;right:0;text-align:left;top:40px;width:260px;z-index:30}.mdr-popover[hidden]{display:none}.mdr-popover label{color:var(--fg);display:flex;flex-direction:column;gap:4px}.mdr-popover label span{color:var(--fg-muted)}.mdr-popover select{background:var(--bg);border:1px solid var(--border);border-radius:6px;color:inherit;font:inherit;padding:4px 6px}.mdr-popover input[type=range]{accent-color:var(--accent)}.mdr-popover label.mdr-check{align-items:center;cursor:pointer;flex-direction:row;gap:6px}.mdr-popover label.mdr-check input{accent-color:var(--accent);margin:0}.mdr-lightbox{align-items:center;background:rgba(0,0,0,.85);cursor:zoom-out;display:flex;inset:0;justify-content:center;padding:24px;position:fixed;z-index:50}.mdr-lightbox[hidden]{display:none}.mdr-lightbox img{background:#fff;border-radius:4px;max-height:100%;max-width:100%;object-fit:contain}.mdr-lightbox .mdr-lb-svg{background:var(--bg);border-radius:8px;height:100%;padding:16px;width:100%}.mdr-lightbox[data-kind=img] .mdr-lb-svg,.mdr-lightbox[data-kind=svg] img{display:none}.mdr-lightbox .mdr-lb-svg svg{height:100%;max-width:none!important;width:100%}.mdr-header{align-items:center;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--border);display:flex;gap:6px;height:var(--header-h);padding:0 12px;position:sticky;top:0;z-index:20}.mdr-header-title{color:var(--fg-strong);font-family:var(--font-ui);font-size:14px;font-weight:600;margin-left:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdr-spacer{flex:1}.mdr-layout{min-height:calc(100svh - var(--header-h))}.mdr-main{min-width:0;padding:32px 40px 80px}.mdr-main>*{margin-inline:auto;max-width:var(--content-width)}@media (max-width:760px){.mdr-main{padding:20px 16px 60px}}.mdr-sidebar,.mdr-toc{height:calc(100svh - var(--header-h));overflow-y:auto;position:sticky;scrollbar-width:thin;top:var(--header-h)}.mdr-sidebar{border-right:1px solid var(--border);padding:12px 8px 24px}.mdr-toc{border-left:1px solid var(--border);padding:16px 12px 24px}:root{--header-h:48px;--font-size:16px;--line-height:1.7;--base-spacing:1.25rem;--text-gutter:40px;--bar-font-size:16px;--font-body:var(--font-mono);--muted:var(--fg-muted);--rule:var(--border);--link:var(--accent)}@media (max-width:760px){:root{--text-gutter:16px}}*{box-sizing:border-box}body,html{background:var(--bg)}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:var(--fg);font-family:var(--font-body);font-size:var(--font-size);line-height:var(--line-height);margin:0;text-rendering:optimizeLegibility}button,input,select,textarea{color:inherit;font:inherit}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}.site-header{--bar-rail:0px;--bar-pad-end:var(--text-gutter);display:grid;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--content-width) + var(--text-gutter)*2)) var(--bar-rail) minmax(0,1fr);padding:0}.site-header[data-toc=on]{--bar-rail:var(--toc-w);--bar-pad-end:0px}.site-header.toc-animated{transition:grid-template-columns .22s ease}.site-header-inner{align-items:center;display:flex;gap:6px;grid-column:2/4;padding-inline:var(--text-gutter) var(--bar-pad-end);position:relative}.site-header-inner .mdr-header-title{margin-left:0}@media (max-width:1100px){.site-header[data-toc=on]{--bar-rail:0px;--bar-pad-end:var(--text-gutter)}}.site-title{font-size:var(--bar-font-size)}.site-title,.site-title:hover{color:var(--fg-strong);text-decoration:none}.site-nav{align-items:center;display:flex;font-family:var(--font-ui);font-size:var(--bar-font-size);gap:1rem}.site-nav a{color:var(--fg);text-decoration:none}.site-nav a:hover{color:var(--fg-strong);text-decoration:none}.theme-toggle{align-items:center;display:inline-flex;justify-content:center;padding:0}.theme-icon{height:17px;width:17px}.theme-icon-sun{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-toggle .theme-icon-moon{display:none}:root:not([data-theme=light]) .theme-toggle .theme-icon-sun{display:block}}:root[data-theme=dark] .theme-toggle .theme-icon-moon{display:none}:root[data-theme=dark] .theme-toggle .theme-icon-sun{display:block}.theme-toggle:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}.mdr-layout{--rail:var(--toc-w);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--content-width) + var(--text-gutter)*2)) var(--rail) minmax(0,1fr)}.mdr-layout[data-toc=off]{--rail:0px}.mdr-layout:not(:has(>.mdr-toc:not([hidden]))){--rail:0px}.mdr-main{grid-column:2;padding-inline:var(--text-gutter)}.mdr-toc{grid-column:3;overflow-x:hidden}.mdr-layout.toc-animated{transition:grid-template-columns .22s ease}.toc-animated>.mdr-toc{transition:opacity .18s ease,padding .22s ease,border-left-width .22s ease}.mdr-layout[data-toc=off]>.mdr-toc{border-left-width:0;opacity:0;padding-inline:0;pointer-events:none}.mdr-toc-head,.mdr-toc-list{width:calc(var(--toc-w) - 24px)}.toc-toggle{background:var(--bg-elev);border-color:var(--border);box-shadow:0 6px 16px -8px rgba(0,0,0,.4);position:absolute;right:var(--bar-pad-end);top:calc(100% + 15px)}.toc-toggle[aria-expanded=false]{color:var(--fg-muted)}.mdr-toc-head{padding-right:40px}@media (max-width:1100px){.mdr-layout{--rail:0px}.mdr-layout:not(.toc-panel)>.mdr-toc{display:none}}.mdr-layout.toc-panel[data-toc=on]>.mdr-toc:not([hidden]){background:var(--bg-elev);border-bottom:1px solid var(--border);border-bottom-left-radius:8px;border-left:1px solid var(--border);box-shadow:0 14px 28px -14px rgba(0,0,0,.45);height:auto;left:auto;max-height:calc(100svh - var(--header-h) - 24px);opacity:1;padding:12px 14px 20px;pointer-events:auto;position:fixed;right:0;top:var(--header-h);width:60%;z-index:15}.toc-panel[data-toc=on]>.mdr-toc{animation:toc-panel-enter .18s cubic-bezier(.22,.61,.36,1) both}@keyframes toc-panel-enter{0%{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.mdr-layout.toc-panel[data-toc=off]>.mdr-toc{display:none}.toc-panel>.mdr-toc .mdr-toc-head,.toc-panel>.mdr-toc .mdr-toc-list{width:auto}.toc-panel>.mdr-toc .mdr-toc-list,.toc-panel>.mdr-toc .mdr-toc-list a{font-size:16px}.toc-scrim{background:color-mix(in srgb,var(--bg) 55%,transparent);border:none;bottom:0;cursor:default;left:0;padding:0;position:fixed;right:0;top:var(--header-h);z-index:14}@media (prefers-reduced-motion:reduce){*,.mdr-layout,.mdr-toc,:after,:before,body{transition:none}.toc-panel[data-toc=on]>.mdr-toc{animation:none}}.page-head h1{color:var(--fg-strong);font-size:1.9em;letter-spacing:-.01em;line-height:1.25;margin:0}.page-head p{margin:.4rem 0 0}.article-nav,.header-nav{font-family:var(--font-ui);font-size:12px}.page-head .header-nav{margin-top:.75rem}.article-nav,.site-footer-row{font-family:var(--font-body);font-size:var(--font-size)}.article-nav{border-top:1px solid var(--rule);margin-top:2rem;padding-top:var(--base-spacing)}.article-nav a{font-family:var(--font-ui);font-size:12px}.page-head hr{margin:var(--base-spacing) 0 calc(var(--base-spacing)*1.5)}h2{color:var(--fg-strong);font-size:1.45em;margin:calc(var(--base-spacing)*1.5) 0 var(--base-spacing)}.muted{color:var(--muted)}.small{font-size:.75rem}hr{border:0;border-top:1px solid var(--rule);margin:calc(var(--base-spacing)*1.25) 0}section+section{margin-top:calc(var(--base-spacing)*1.5)}ul.inline{list-style:square;margin:0;padding-left:1.25rem}.site-footer{border-top:1px solid var(--rule);grid-column:2;padding:var(--base-spacing) var(--text-gutter) calc(var(--base-spacing)*2)}.site-footer-row{align-items:center;display:flex;justify-content:space-between;margin-inline:auto;max-width:var(--content-width)}.site-footer-row p{font-family:var(--font-ui);font-size:.8rem;margin:0}.site-footer-row .build-date{font-size:.5rem}.blog-list{list-style:none;padding:0}.blog-list li{border-bottom:1px solid var(--rule);margin-bottom:calc(var(--base-spacing)*1.5);padding-bottom:calc(var(--base-spacing)*1.5)}.blog-list li:last-child{border-bottom:none}.blog-post-title{font-size:1.15rem;margin:0 0 .5rem}.blog-post-meta{font-size:.9rem;margin-bottom:.75rem}.blog-post-excerpt{margin:0}</style><title data-gatsby-head="true">Modular Agents Architecture — Adam Sawicki</title><link rel="canonical" href="https://frycz.github.io/blog/modular-agents-architecture/" data-gatsby-head="true"/><script type="application/ld+json" data-gatsby-head="true">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modular Agents Architecture","description":"The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own.","datePublished":"2026-11-22","mainEntityOfPage":"https://frycz.github.io/blog/modular-agents-architecture/","url":"https://frycz.github.io/blog/modular-agents-architecture/","author":{"@type":"Person","name":"Adam Sawicki","url":"https://frycz.github.io"}}</script><link rel="sitemap" type="application/xml" href="/sitemap/sitemap-index.xml"/><link rel="alternate" type="application/rss+xml" title="Adam Sawicki" href="/rss.xml"/><script src="https://cdn.counter.dev/script.js" data-id="a4bffa24-a702-4959-9a55-3b0242c17b42" data-utcoffset="1" async=""></script></head><body><script>(function(){try{var r=document.documentElement,s=JSON.parse(localStorage.getItem("mdr:settings")||"{}");if(s.theme==="dark"||s.theme==="light")r.setAttribute("data-theme",s.theme);if(s.contentFont)r.setAttribute("data-content-font",s.contentFont);if(typeof s.fontSize==="number")r.style.setProperty("--font-size",s.fontSize+"px");if(typeof s.contentWidth==="number")r.style.setProperty("--content-width",s.contentWidth+"ch");if(s.pageMarkers===false)r.classList.add("mdr-no-page-markers");}catch(e){}})()</script><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><header class="mdr-header site-header" role="banner" data-toc="off"><div class="site-header-inner"><a class="mdr-header-title site-title" href="/">Adam Sawicki</a><div class="mdr-spacer"></div><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/projects/">Projects</a><a href="/rss.xml" title="RSS Feed">RSS</a></nav><button class="mdr-icon-btn theme-toggle" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme"><svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.8 9.6A6.2 6.2 0 0 1 6.4 2.2 6.2 6.2 0 1 0 13.8 9.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"></circle><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"></path></g></svg></button></div></header><div class="mdr-layout" data-toc="on"><main class="mdr-main" id="content" role="main"><header class="page-head"><h1>Modular Agents Architecture</h1><p class="muted small">November 22, 2026</p><p class="header-nav"><a href="/blog/">← <!-- -->Back to all posts</a></p><hr/></header><article class="markdown-body"><p>AI agents are simple. Frighteningly simple I would say. <strong>They can be built with a few basic components that communicate via clean interfaces</strong>. In this article, I will show you how AI agents work, what building blocks an agent can be composed of, and then we will build a fully functional agent from these blocks. Each example works on its own, there are no external libraries nor tools used. At the end you will find a full working example.</p>
-<p>Hera are are the assumptions that will help us prepare proper components:</p>
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta http-equiv="x-ua-compatible" content="ie=edge"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><meta name="generator" content="Gatsby 4.25.9"/><meta name="description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><meta property="og:type" content="article" data-gatsby-head="true"/><meta property="og:title" content="Modular Agents Architecture — Adam Sawicki" data-gatsby-head="true"/><meta property="og:description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><meta property="og:url" content="https://frycz.github.io/blog/modular-agents-architecture/" data-gatsby-head="true"/><meta property="og:site_name" content="Adam Sawicki — Software Engineer" data-gatsby-head="true"/><meta property="article:published_time" content="2026-11-22" data-gatsby-head="true"/><meta name="twitter:card" content="summary" data-gatsby-head="true"/><meta name="twitter:title" content="Modular Agents Architecture — Adam Sawicki" data-gatsby-head="true"/><meta name="twitter:description" content="The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own." data-gatsby-head="true"/><style data-href="/styles.7db3ca8591013dd5940e.css" data-identity="gatsby-global-css">:root{--font-size:17px;--content-width:75ch;--header-h:0px;--sidebar-w:280px;--toc-w:260px;--font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--font-mono:"SF Mono","SFMono-Regular","JetBrains Mono",Menlo,Monaco,Consolas,ui-monospace,monospace;--font-body:var(--font-ui);--hl-pink:#f472b6;--bg:#fbfbf9;--bg-elev:#f2f2ef;--bg-code:#f0f0ec;--fg:#2b2d31;--fg-strong:#111214;--fg-muted:#6b6f78;--border:#e1e1dc;--accent:#2557c7;--accent-bg:rgba(37,87,199,.1);--mark-bg:rgba(250,204,21,.4);--hit-bg:rgba(250,140,21,.5);--selection-bg:#bcd3ff;--selection-fg:#0a0c0f;--hl-keyword:#8a3ab9;--hl-string:#2e7d32;--hl-number:#c2410c;--hl-comment:#8a8f98;--hl-title:#1d4ed8;--hl-attr:#a16207;--hl-built:#0e7490;--danger:#b91c1c;color-scheme:light}:root[data-content-font=mono]{--font-body:var(--font-mono)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16181d;--bg-elev:#1d2027;--bg-code:#20242c;--fg:#d8dbe2;--fg-strong:#f1f3f7;--fg-muted:#8b919e;--border:#2c313b;--accent:#7aa7ff;--accent-bg:rgba(122,167,255,.14);--mark-bg:rgba(250,204,21,.28);--hit-bg:rgba(250,160,21,.55);--selection-bg:#2a3650;--selection-fg:#eef2f7;--hl-keyword:#c792ea;--hl-string:#a5d6a7;--hl-number:#f78c6c;--hl-comment:#6b7280;--hl-title:#82aaff;--hl-attr:#ffcb6b;--hl-built:#89ddff;--danger:#f87171;color-scheme:dark}}:root[data-theme=dark]{--bg:#16181d;--bg-elev:#1d2027;--bg-code:#20242c;--fg:#d8dbe2;--fg-strong:#f1f3f7;--fg-muted:#8b919e;--border:#2c313b;--accent:#7aa7ff;--accent-bg:rgba(122,167,255,.14);--mark-bg:rgba(250,204,21,.28);--hit-bg:rgba(250,160,21,.55);--selection-bg:#2a3650;--selection-fg:#eef2f7;--hl-keyword:#c792ea;--hl-string:#a5d6a7;--hl-number:#f78c6c;--hl-comment:#6b7280;--hl-title:#82aaff;--hl-attr:#ffcb6b;--hl-built:#89ddff;--danger:#f87171;color-scheme:dark}::selection{background:var(--selection-bg);color:var(--selection-fg)}.markdown-body{color:var(--fg);font-family:var(--font-body);font-size:var(--font-size);line-height:1.7;overflow-wrap:break-word}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{color:var(--fg-strong);line-height:1.25;margin:1.8em 0 .6em;scroll-margin-top:calc(var(--header-h) + 16px)}.markdown-body h1{font-size:1.9em;letter-spacing:-.01em}.markdown-body h2{border-bottom:1px solid var(--border);font-size:1.45em;padding-bottom:.25em}.markdown-body h3{font-size:1.2em}.markdown-body h4{font-size:1.05em}.markdown-body h5,.markdown-body h6{color:var(--fg-muted);font-size:.95em}.markdown-body>:first-child{margin-top:0}.markdown-body .table-wrap,.markdown-body blockquote,.markdown-body ol,.markdown-body p,.markdown-body pre,.markdown-body ul{margin:0 0 1em}.markdown-body ol,.markdown-body ul{padding-left:1.6em}.markdown-body li+li{margin-top:.25em}.markdown-body li>ol,.markdown-body li>ul{margin:.25em 0 0}.markdown-body a{color:var(--accent);text-decoration:none}.markdown-body a:hover{text-decoration:underline}.markdown-body strong{color:var(--fg-strong)}.markdown-body mark{background:var(--mark-bg);border-radius:2px;color:inherit;padding:0 2px}.markdown-body mark.search-hit{background:var(--hit-bg)}.markdown-body mark.search-hit.current{outline:2px solid var(--hit-bg)}.markdown-body sub,.markdown-body sup{line-height:0}.markdown-body blockquote{border-left:3px solid var(--border);color:var(--fg-muted);padding:.2em 1em}.markdown-body hr{border:0;border-top:1px solid var(--border);margin:2em 0}.markdown-body code{background:var(--bg-code);border-radius:4px;font-family:var(--font-mono);font-size:.85em;padding:.12em .35em}:root[data-content-font=mono] .markdown-body :not(pre)>code{font-size:1em}.markdown-body pre{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;line-height:1.5;margin:1.5em 0;overflow-x:auto;padding:14px 16px}.markdown-body pre code{background:none;font-size:.82em;padding:0}.code-block{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;margin:1.5em 0;overflow:hidden}.markdown-body .code-block>pre{border:0;border-radius:0;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.markdown-body .code-block>pre code{white-space:inherit}.code-actions{display:flex;gap:6px;justify-content:flex-end;padding:6px 8px}.code-header{border-bottom:1px solid var(--border)}.code-footer{border-top:1px solid var(--border)}.code-actions button{background:var(--bg-elev);border:1px solid var(--border);border-radius:4px;color:var(--fg-muted);cursor:pointer;font:inherit;font-family:var(--font-ui);font-size:12px;padding:2px 8px}.code-actions button:hover{color:var(--fg-strong)}.code-lang{align-self:center;color:var(--fg-muted);font-family:var(--font-ui);font-size:11px;letter-spacing:.06em;margin-right:auto;text-transform:uppercase}.code-part,.code-region{display:block}.code-region>summary{background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:4px;color:var(--fg-muted);cursor:pointer;display:block;font-style:italic;list-style:none;margin:0 -6px;padding:0 6px;user-select:none}.code-region>summary::-webkit-details-marker{display:none}.code-region>summary:before{content:"▸ ";font-style:normal}.code-region[open]>summary:before{content:"▾ "}.code-region:not([open])>summary:after{content:" (click to expand)"}.code-region>summary:hover{color:var(--fg-strong)}.markdown-body img{border-radius:4px;height:auto;max-width:100%}.markdown-body img.mdr-zoomable{cursor:zoom-in}.table-wrap{overflow-x:auto}.markdown-body table{border-collapse:collapse;font-size:.9em;line-height:1.45}.markdown-body td,.markdown-body th{border:1px solid var(--border);padding:6px 10px;vertical-align:top}.markdown-body th{background:var(--bg-elev);color:var(--fg-strong);text-align:left}.markdown-body tr:nth-child(2n) td{background:color-mix(in srgb,var(--bg-elev) 45%,transparent)}.markdown-body .task-list-item{list-style:none}.markdown-body .task-list-item input{margin:0 .4em 0 -1.3em;vertical-align:middle}.markdown-body .footnotes{color:var(--fg-muted);font-size:.88em}.markdown-body .footnotes-sep{margin-top:3em}.markdown-body .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0}.mermaid-block{margin:2.5em 0}.mermaid-block[data-state=done]{background:var(--bg-code);border:1px solid var(--border);border-radius:8px;padding:20px 16px}.mermaid-block:has(+p>em:only-child){margin-bottom:.6em}.mermaid-block+p:has(>em:only-child){color:var(--fg-muted);font-size:.85em;margin:0 0 2.5em;text-align:center}.mermaid-block[data-state=done] .mermaid-src{display:none}.mermaid-svg{cursor:zoom-in;display:flex;justify-content:center;overflow-x:auto}.mermaid-svg svg{height:auto}.mermaid-error{color:var(--danger);font-family:var(--font-ui);font-size:13px;margin:0 0 6px}.hljs-doctag,.hljs-keyword,.hljs-literal,.hljs-meta .hljs-keyword,.hljs-selector-tag{color:var(--hl-keyword)}.hljs-addition,.hljs-regexp,.hljs-string,.hljs-template-tag{color:var(--hl-string)}.hljs-bullet,.hljs-number,.hljs-symbol{color:var(--hl-number)}.hljs-comment,.hljs-quote{color:var(--hl-comment);font-style:italic}.hljs-function .hljs-title,.hljs-section,.hljs-title,.hljs-title.function_{color:var(--hl-title)}.hljs-attr,.hljs-attribute,.hljs-params,.hljs-property,.hljs-template-variable,.hljs-variable{color:var(--hl-attr)}.hljs-built_in,.hljs-class .hljs-title,.hljs-name,.hljs-selector-class,.hljs-selector-id,.hljs-tag,.hljs-title.class_,.hljs-type{color:var(--hl-built)}.hljs-deletion{color:var(--danger)}.hljs-meta{color:var(--fg-muted)}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.mdr-toc-head{color:var(--fg-muted);font-size:11px;letter-spacing:.08em;margin:0 0 8px 8px;text-transform:uppercase}.mdr-toc-list{font-family:var(--font-ui);font-size:13.5px;line-height:1.35}.mdr-toc-list a{border-left:2px solid transparent;color:var(--fg-muted);display:block;padding:3px 8px;text-decoration:none}.mdr-toc-list a:hover{color:var(--fg-strong)}.mdr-toc-list a.active{border-left-color:var(--accent);color:var(--accent)}.mdr-toc-list a.toc-section{color:var(--fg);font-weight:600;margin-top:10px}.mdr-toc-list a.toc-lvl-2{padding-left:18px}.mdr-toc-list a.toc-lvl-3{font-size:12.5px;padding-left:30px}.mdr-toc-list a.toc-lvl-4{font-size:12.5px;padding-left:42px}.mdr-toc-list a.toc-lvl-5{font-size:12px;padding-left:54px}.mdr-toc-list a.toc-lvl-6{font-size:12px;padding-left:66px}.mdr-toc-empty{color:var(--fg-muted);font-size:13px;padding:6px 8px}.mdr-icon-btn,.mdr-text-btn{background:none;border:1px solid transparent;border-radius:6px;color:var(--fg-muted);cursor:pointer;font-family:var(--font-ui);font-size:16px;height:32px}.mdr-icon-btn{width:32px}.mdr-text-btn{font-size:13px;padding:0 10px}.mdr-icon-btn:hover,.mdr-text-btn:hover{background:var(--bg-elev);color:var(--fg-strong)}.mdr-text-btn.active{background:var(--accent-bg);border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent)}.mdr-popover-wrap{position:relative}.mdr-popover{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:var(--fg);display:flex;flex-direction:column;font-family:var(--font-ui);font-size:13px;gap:12px;padding:14px;position:absolute;right:0;text-align:left;top:40px;width:260px;z-index:30}.mdr-popover[hidden]{display:none}.mdr-popover label{color:var(--fg);display:flex;flex-direction:column;gap:4px}.mdr-popover label span{color:var(--fg-muted)}.mdr-popover select{background:var(--bg);border:1px solid var(--border);border-radius:6px;color:inherit;font:inherit;padding:4px 6px}.mdr-popover input[type=range]{accent-color:var(--accent)}.mdr-popover label.mdr-check{align-items:center;cursor:pointer;flex-direction:row;gap:6px}.mdr-popover label.mdr-check input{accent-color:var(--accent);margin:0}.mdr-lightbox{align-items:center;background:rgba(0,0,0,.85);cursor:zoom-out;display:flex;inset:0;justify-content:center;padding:24px;position:fixed;z-index:50}.mdr-lightbox[hidden]{display:none}.mdr-lightbox img{background:#fff;border-radius:4px;max-height:100%;max-width:100%;object-fit:contain}.mdr-lightbox .mdr-lb-svg{background:var(--bg);border-radius:8px;height:100%;padding:16px;width:100%}.mdr-lightbox[data-kind=img] .mdr-lb-svg,.mdr-lightbox[data-kind=svg] img{display:none}.mdr-lightbox .mdr-lb-svg svg{height:100%;max-width:none!important;width:100%}.mdr-header{align-items:center;backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--border);display:flex;gap:6px;height:var(--header-h);padding:0 12px;position:sticky;top:0;z-index:20}.mdr-header-title{color:var(--fg-strong);font-family:var(--font-ui);font-size:14px;font-weight:600;margin-left:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdr-spacer{flex:1}.mdr-layout{min-height:calc(100svh - var(--header-h))}.mdr-main{min-width:0;padding:32px 40px 80px}.mdr-main>*{margin-inline:auto;max-width:var(--content-width)}@media (max-width:760px){.mdr-main{padding:20px 16px 60px}}.mdr-sidebar,.mdr-toc{height:calc(100svh - var(--header-h));overflow-y:auto;position:sticky;scrollbar-width:thin;top:var(--header-h)}.mdr-sidebar{border-right:1px solid var(--border);padding:12px 8px 24px}.mdr-toc{border-left:1px solid var(--border);padding:16px 12px 24px}:root{--header-h:48px;--font-size:16px;--line-height:1.7;--base-spacing:1.25rem;--text-gutter:40px;--bar-font-size:16px;--font-body:var(--font-mono);--muted:var(--fg-muted);--rule:var(--border);--link:var(--accent)}@media (max-width:760px){:root{--text-gutter:16px}}*{box-sizing:border-box}body,html{background:var(--bg)}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:var(--fg);font-family:var(--font-body);font-size:var(--font-size);line-height:var(--line-height);margin:0;text-rendering:optimizeLegibility}button,input,select,textarea{color:inherit;font:inherit}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}.site-header{--bar-rail:0px;--bar-pad-end:var(--text-gutter);display:grid;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--content-width) + var(--text-gutter)*2)) var(--bar-rail) minmax(0,1fr);padding:0}.site-header[data-toc=on]{--bar-rail:var(--toc-w);--bar-pad-end:0px}.site-header.toc-animated{transition:grid-template-columns .22s ease}.site-header-inner{align-items:center;display:flex;gap:6px;grid-column:2/4;padding-inline:var(--text-gutter) var(--bar-pad-end);position:relative}.site-header-inner .mdr-header-title{margin-left:0}@media (max-width:1100px){.site-header[data-toc=on]{--bar-rail:0px;--bar-pad-end:var(--text-gutter)}}.site-title{font-size:var(--bar-font-size)}.site-title,.site-title:hover{color:var(--fg-strong);text-decoration:none}.site-nav{align-items:center;display:flex;font-family:var(--font-ui);font-size:var(--bar-font-size);gap:1rem}.site-nav a{color:var(--fg);text-decoration:none}.site-nav a:hover{color:var(--fg-strong);text-decoration:none}.theme-toggle{align-items:center;display:inline-flex;justify-content:center;padding:0}.theme-icon{height:17px;width:17px}.theme-icon-sun{display:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-toggle .theme-icon-moon{display:none}:root:not([data-theme=light]) .theme-toggle .theme-icon-sun{display:block}}:root[data-theme=dark] .theme-toggle .theme-icon-moon{display:none}:root[data-theme=dark] .theme-toggle .theme-icon-sun{display:block}.theme-toggle:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}.mdr-layout{--rail:var(--toc-w);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--content-width) + var(--text-gutter)*2)) var(--rail) minmax(0,1fr)}.mdr-layout[data-toc=off]{--rail:0px}.mdr-layout:not(:has(>.mdr-toc:not([hidden]))){--rail:0px}.mdr-main{grid-column:2;padding-inline:var(--text-gutter)}.mdr-toc{grid-column:3;overflow-x:hidden}.mdr-layout.toc-animated{transition:grid-template-columns .22s ease}.toc-animated>.mdr-toc{transition:opacity .18s ease,padding .22s ease,border-left-width .22s ease}.mdr-layout[data-toc=off]>.mdr-toc{border-left-width:0;opacity:0;padding-inline:0;pointer-events:none}.mdr-toc-head,.mdr-toc-list{width:calc(var(--toc-w) - 24px)}.toc-toggle{background:var(--bg-elev);border-color:var(--border);box-shadow:0 6px 16px -8px rgba(0,0,0,.4);position:absolute;right:var(--bar-pad-end);top:calc(100% + 15px)}.toc-toggle[aria-expanded=false]{color:var(--fg-muted)}.mdr-toc-head{padding-right:40px}@media (max-width:1100px){.mdr-layout{--rail:0px}.mdr-layout:not(.toc-panel)>.mdr-toc{display:none}}.mdr-layout.toc-panel[data-toc=on]>.mdr-toc:not([hidden]){background:var(--bg-elev);border-bottom:1px solid var(--border);border-bottom-left-radius:8px;border-left:1px solid var(--border);box-shadow:0 14px 28px -14px rgba(0,0,0,.45);height:auto;left:auto;max-height:calc(100svh - var(--header-h) - 24px);opacity:1;padding:12px 14px 20px;pointer-events:auto;position:fixed;right:0;top:var(--header-h);width:60%;z-index:15}.toc-panel[data-toc=on]>.mdr-toc{animation:toc-panel-enter .18s cubic-bezier(.22,.61,.36,1) both}@keyframes toc-panel-enter{0%{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.mdr-layout.toc-panel[data-toc=off]>.mdr-toc{display:none}.toc-panel>.mdr-toc .mdr-toc-head,.toc-panel>.mdr-toc .mdr-toc-list{width:auto}.toc-panel>.mdr-toc .mdr-toc-list,.toc-panel>.mdr-toc .mdr-toc-list a{font-size:16px}.toc-scrim{background:color-mix(in srgb,var(--bg) 55%,transparent);border:none;bottom:0;cursor:default;left:0;padding:0;position:fixed;right:0;top:var(--header-h);z-index:14}@media (prefers-reduced-motion:reduce){*,.mdr-layout,.mdr-toc,:after,:before,body{transition:none}.toc-panel[data-toc=on]>.mdr-toc{animation:none}}.page-head h1{color:var(--fg-strong);font-size:1.9em;letter-spacing:-.01em;line-height:1.25;margin:0}.page-head p{margin:.4rem 0 0}.article-nav,.header-nav{font-family:var(--font-ui);font-size:12px}.page-head .header-nav{margin-top:.75rem}.article-nav,.site-footer-row{font-family:var(--font-body);font-size:var(--font-size)}.article-nav{border-top:1px solid var(--rule);margin-top:2rem;padding-top:var(--base-spacing)}.article-nav a{font-family:var(--font-ui);font-size:12px}.page-head hr{margin:var(--base-spacing) 0 calc(var(--base-spacing)*1.5)}h2{color:var(--fg-strong);font-size:1.45em;margin:calc(var(--base-spacing)*1.5) 0 var(--base-spacing)}.muted{color:var(--muted)}.small{font-size:.75rem}hr{border:0;border-top:1px solid var(--rule);margin:calc(var(--base-spacing)*1.25) 0}section+section{margin-top:calc(var(--base-spacing)*1.5)}ul.inline{list-style:square;margin:0;padding-left:1.25rem}.site-footer{border-top:1px solid var(--rule);grid-column:2;padding:var(--base-spacing) var(--text-gutter) calc(var(--base-spacing)*2)}.site-footer-row{align-items:center;display:flex;justify-content:space-between;margin-inline:auto;max-width:var(--content-width)}.site-footer-row p{font-family:var(--font-ui);font-size:.8rem;margin:0}.site-footer-row .build-date{font-size:.5rem}.blog-list{list-style:none;padding:0}.blog-list li{border-bottom:1px solid var(--rule);margin-bottom:calc(var(--base-spacing)*1.5);padding-bottom:calc(var(--base-spacing)*1.5)}.blog-list li:last-child{border-bottom:none}.blog-post-title{font-size:1.15rem;margin:0 0 .5rem}.blog-post-meta{font-size:.9rem;margin-bottom:.75rem}.blog-post-excerpt{margin:0}</style><title data-gatsby-head="true">Modular Agents Architecture — Adam Sawicki</title><link rel="canonical" href="https://frycz.github.io/blog/modular-agents-architecture/" data-gatsby-head="true"/><script type="application/ld+json" data-gatsby-head="true">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modular Agents Architecture","description":"The components an LLM agent consists of, the interfaces between them, and how they compose: a model, a harness and tools that each change for one reason and can be replaced on their own.","datePublished":"2026-11-22","mainEntityOfPage":"https://frycz.github.io/blog/modular-agents-architecture/","url":"https://frycz.github.io/blog/modular-agents-architecture/","author":{"@type":"Person","name":"Adam Sawicki","url":"https://frycz.github.io"}}</script><link rel="sitemap" type="application/xml" href="/sitemap/sitemap-index.xml"/><link rel="alternate" type="application/rss+xml" title="Adam Sawicki" href="/rss.xml"/><script src="https://cdn.counter.dev/script.js" data-id="a4bffa24-a702-4959-9a55-3b0242c17b42" data-utcoffset="1" async=""></script></head><body><script>(function(){try{var r=document.documentElement,s=JSON.parse(localStorage.getItem("mdr:settings")||"{}");if(s.theme==="dark"||s.theme==="light")r.setAttribute("data-theme",s.theme);if(s.contentFont)r.setAttribute("data-content-font",s.contentFont);if(typeof s.fontSize==="number")r.style.setProperty("--font-size",s.fontSize+"px");if(typeof s.contentWidth==="number")r.style.setProperty("--content-width",s.contentWidth+"ch");if(s.pageMarkers===false)r.classList.add("mdr-no-page-markers");}catch(e){}})()</script><div id="___gatsby"><div style="outline:none" tabindex="-1" id="gatsby-focus-wrapper"><header class="mdr-header site-header" role="banner" data-toc="off"><div class="site-header-inner"><a class="mdr-header-title site-title" href="/">Adam Sawicki</a><div class="mdr-spacer"></div><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/projects/">Projects</a><a href="/rss.xml" title="RSS Feed">RSS</a></nav><button class="mdr-icon-btn theme-toggle" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme"><svg class="theme-icon theme-icon-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.8 9.6A6.2 6.2 0 0 1 6.4 2.2 6.2 6.2 0 1 0 13.8 9.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="3.1"></circle><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"></path></g></svg></button></div></header><div class="mdr-layout" data-toc="on"><main class="mdr-main" id="content" role="main"><header class="page-head"><h1>Modular Agents Architecture</h1><p class="muted small">November 22, 2026</p><p class="header-nav"><a href="/blog/">← <!-- -->Back to all posts</a></p><hr/></header><article class="markdown-body"><p>AI agents are simple. Frighteningly simple I would say. <strong>They can be built with a few basic components that communicate via clean interfaces</strong>. In this article, I will show you how AI agents work, what building blocks an agent can be composed of, and then we will build a fully functional agent from these blocks. Each example works on its own. No external libraries or tools are used. At the end you will find a full working example.</p>
+<p>Here are the assumptions that will help us prepare proper components:</p>
 <ol>
 <li>Agents are built from ready-made blocks.</li>
-<li>A new agent can made by replacing, adding or removing components from an existing agent.</li>
-<li>Adding, removing or changing one functionality (eg.: changing an LLM provider or adding a new tool) must be scoped to a single component, with the rest of the agent untouched.</li>
+<li>A new agent can be made by replacing, adding or removing components from an existing agent.</li>
+<li>Adding, removing or changing one functionality (e.g. changing an LLM provider or adding a new tool) must be scoped to a single component, with the rest of the agent untouched.</li>
 </ol>
-<p>The architecture is technology agnostic. Interfaces are written in Python only as an example notation, and any language with types and interfaces can express them. Each interface is followed by a small fake example. Every code block runs on its own when pasted into a Python console: the definitions it needs from earlier sections are included in a folded part at its top.</p>
+<p>The architecture is technology agnostic. Interfaces are written in Python only as an example notation, and any language with types and interfaces can express them. Each interface is followed by a small example. Every code block runs on its own when pasted into a Python console (Python 3.13 or newer): the definitions it needs from earlier sections are included in a folded part at its top. The examples that call a real model need an Anthropic API key.</p>
 <h2>0. Before we start</h2>
-<p>The article shows concepts for educational purposes only. Yet, the overall architecture is very close to what exisiting Agent SDKs implement.</p>
-<p>Treat the architecture presented here as a starting point. Production-ready agents can be built on top of its concepts rather that starting from the beginning.</p>
-<p>The examples are intentionally simple are not ready for production use, the goal is to understand how AI agents work under the hood. Once you understand them, you will recognise the same concepts like skills, tool calls, memory, agents spawning, context compaction, sandboxes and more in production-ready solutions.</p>
+<p>The article shows concepts for educational purposes only. Yet, the overall architecture is very close to what existing Agent SDKs implement.</p>
+<p>Treat the architecture presented here as a starting point. Production-ready agents can be built on top of its concepts rather than starting from the beginning.</p>
+<p>The examples are intentionally simple and are not ready for production use, the goal is to understand how AI agents work under the hood. Once you understand them, you will recognise the same concepts like skills, tool calls, memory, agent spawning, context compaction, sandboxes and more in production-ready solutions.</p>
 <p>The code in this article is kept short on purpose. A fuller Python implementation of the same architecture is in the <a href="https://github.com/frycz/modular-agents">modular-agents</a> repository: the same components under the same names, with streaming, cancellation, persistence and more examples. Its interfaces are richer than the ones shown here, so the snippets from this article do not run against it unchanged. The README <a href="https://github.com/frycz/modular-agents#from-the-article-to-the-package">lists the differences</a>.</p>
 <p>Here are the libraries that I took inspiration from when working on the article: <a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a>, <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a>, <a href="https://adk.dev/">Google ADK</a>, <a href="https://pydantic.dev/docs/ai/overview/">Pydantic AI</a>, <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph</a> and <a href="https://docs.langchain.com/oss/python/langchain/overview">LangChain</a>.</p>
 <h2>1. The core idea</h2>
@@ -50,7 +50,7 @@ flowchart LR
 <p><em>Graph 2: A run with one tool call, in two rounds between the harness and the model.</em></p>
 <p>The model only asks for actions, and the harness carries them out. This split is the basis of the whole architecture: the next sections define the data that flows on the arrows, then each component in turn.</p>
 <h2>2. The data sent between components</h2>
-<p>Components exchange data that carry no behaviour and can be serialized, for example to JSON. No component passes objects with methods or references to its internals to another component. This keeps components independent and makes every exchange possible to log, store and replay.</p>
+<p>Components exchange data that carries no behaviour and can be serialised, for example to JSON. No component passes objects with methods or references to its internals to another component. This keeps components independent and makes every exchange possible to log, store and replay.</p>
 <h3>Conversation</h3>
 <p>The conversation is a list of messages. Each message has a role, <code>user</code> for what comes into the agent and <code>assistant</code> for what the model produced, and a list of content blocks. A content block is one piece of content:</p>
 <ul>
@@ -103,6 +103,7 @@ conversation = [
 for message in conversation:
     print(message)
 </code></pre>
+<p><em>Snippet 1: The content blocks, the message and the run from Graph 2 as a conversation.</em></p>
 <p>Tool results are sent in <code>user</code> messages, because they come into the agent from outside the model.</p>
 <h3>Prompt and response</h3>
 <p>A prompt is what the model receives on a single call: the system prompt (the standing instructions that define the agent), the conversation, and the definitions of the tools the model may call. A tool definition tells the model what a tool does and what input it takes.</p>
@@ -180,6 +181,7 @@ prompt = Prompt(
 )
 print(prompt)
 </code></pre>
+<p><em>Snippet 2: The tool definition and the prompt, with the first prompt of the run.</em></p>
 <p>A response is what the model returns: new content blocks, the reason it stopped and what the call cost.</p>
 <pre><code class="language-python"># region Needed from earlier sections
 from dataclasses import dataclass
@@ -238,6 +240,7 @@ response = Response(
 )
 print(response)
 </code></pre>
+<p><em>Snippet 3: The response, with a response that asks for a tool call.</em></p>
 <h2>3. Model</h2>
 <p>The model is a stateless function taking a prompt as the input and returning a response. It keeps no memory between calls, so everything it needs to know must be in the prompt.</p>
 <p>The model can run in different places:</p>
@@ -363,7 +366,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 # Example: a fake model that always gives the same answer
 class FakeModel(Model):
@@ -379,12 +382,13 @@ class FakeModel(Model):
 
 print(asyncio.run(FakeModel().complete(prompt)))
 </code></pre>
+<p><em>Snippet 4: The model interface and a fake model.</em></p>
 <p>Behind the interface, the model is made of three replaceable parts: protocol adapter, transport and endpoint.</p>
 <pre><code class="language-mermaid">flowchart TB
     Iface["Model interface&#x3C;br/>complete() / stream()"]
     Adapter["Protocol adapter&#x3C;br/>translates Prompt and Response to and from the wire format of one API"]
     Transport["Transport&#x3C;br/>moves the request: HTTP, local socket or in-process call"]
-    Endpoint["Endpoint&#x3C;br/>one reachable model service: address, credentials, limits"]
+    Endpoint["Endpoint&#x3C;br/>one reachable model service and its prices"]
 
     Iface --> Adapter
     Adapter --> Transport
@@ -564,6 +568,7 @@ body = {
 }
 print(adapter.decode(body))
 </code></pre>
+<p><em>Snippet 5: The protocol adapter interface and an adapter for the Anthropic Messages API.</em></p>
 <p>The adapter in <a href="https://github.com/frycz/modular-agents/blob/main/src/modular_agents/composites/model/anthropic_adapter.py">modular-agents</a> also converts images and documents, keeps the original wire form of thinking blocks so that they can be sent back unchanged, and decodes streamed responses.</p>
 <h3>Transport</h3>
 <p>A transport sends a request body to one address and returns the response body. It holds the address and the request headers, including credentials, and does not interpret the body. An HTTP transport serves hosted APIs and network inference servers; other transports send the body over a local socket or pass it to a library in the same process.</p>
@@ -609,6 +614,7 @@ body = {
 }
 print(asyncio.run(transport.send(body)))
 </code></pre>
+<p><em>Snippet 6: The transport interface and an HTTP transport.</em></p>
 <p>The transport in modular-agents also streams responses as server-sent events, supports cancellation and marks rate limits, overload and network failures as retryable.</p>
 <h3>Endpoint</h3>
 <p>An endpoint is one reachable model service. <code>AdapterEndpoint</code> combines a protocol adapter with a transport and holds the prices of the service, so it computes the cost of each call. <code>EndpointModel</code> implements the <code>Model</code> interface for one model name on one endpoint: it measures the duration of each call and fills in the cost from the endpoint.</p>
@@ -727,7 +733,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 import json
 import urllib.request
@@ -874,6 +880,7 @@ model = EndpointModel(
 )
 print(asyncio.run(model.complete(prompt)))
 </code></pre>
+<p><em>Snippet 7: The endpoint interface, an endpoint made of an adapter and a transport, and a model that runs on it.</em></p>
 <p>The prices are the Claude Opus 5.5 prices per million input and output tokens at the time of writing. In modular-agents, <code>EndpointModel</code> also runs each call through a scheduler, which limits the number of concurrent calls to the endpoint and retries transient failures.</p>
 <h2>4. Tools</h2>
 <p>A tool is a definition and a handler. The definition is sent to the model in the prompt, so the model knows the tool exists and how to call it. The handler is run by the harness when the model calls the tool.</p>
@@ -929,9 +936,10 @@ class ReadFile(Tool):
 
 print(asyncio.run(ReadFile().execute({"path": "notes.txt"})))
 </code></pre>
+<p><em>Snippet 8: The tool interface and a fake <code>read_file</code> tool.</em></p>
 <p>The separation means the same definition can be backed by different handlers. For the model, <code>read_file</code> is the same tool whether it reads a local disk or a file on a remote machine.</p>
 <h2>5. Harness</h2>
-<p>The harness is everything around the model. It holds the state of the run, builds each prompt, runs the loop, enforces stop conditions and lets other parts observe and control the run.</p>
+<p>The harness is everything around the model. It reads and updates the state of the run, builds each prompt, runs the loop, enforces stop conditions and lets other parts observe and control the run.</p>
 <pre><code class="language-mermaid">%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .labelBkg { background-color: transparent; }"}}%%
 flowchart TB
     subgraph Harness
@@ -945,7 +953,7 @@ flowchart TB
     State -->|"read"| Assembly
     Assembly -->|"prompt"| Loop
     Budget -.->|"stop?"| Loop
-    Loop &#x3C;-.->|"emit / intercept,&#x3C;br/>allow / deny / modify"| Events
+    Loop &#x3C;-.->|"emit / intercept,&#x3C;br/>allow / deny / replace"| Events
     Loop -->|"tool calls"| Tools["Tools"]
     Loop &#x3C;-->|"prompt / response"| Model["Model"]
     Tools ~~~ Model
@@ -1016,21 +1024,22 @@ class RunState:
 state = RunState(
     system="You are a helpful assistant.",
     messages=conversation,
-    usage=Usage(input_tokens=90, output_tokens=25, cost=0.0003, seconds=0.2),
+    usage=Usage(input_tokens=270, output_tokens=40, cost=0.0009, seconds=1.5),
     metadata={"model": "fake"},
 )
 print(f"{len(state.messages)} messages, {state.usage}")
 </code></pre>
+<p><em>Snippet 9: The state of a run.</em></p>
 <p>Because the state is data, a run can be saved and resumed later, inspected after it ends, or moved to another machine, without any change to the loop.</p>
 <h3>Prompt assembly</h3>
 <p>Before each model call, the harness builds a prompt from:</p>
 <ul>
 <li>The system prompt.</li>
-<li>Skills: instructions for specific kinds of work, added when they are relevant.</li>
+<li>Skills: instructions for specific kinds of work, added when they are relevant. The examples in this article do not use them.</li>
 <li>The conversation, including earlier tool calls and results.</li>
 <li>The definitions of the available tools.</li>
 </ul>
-<p>What the model actually sees on each call is decided by a context policy. It can cut large tool outputs, replace old parts of the conversation with a summary, inject skills or current information, or hide tools that do not apply. The policy changes only the prompt and leaves the state as it is.</p>
+<p>What the model actually sees on each call is decided by a context policy. It can cut large tool outputs, replace old parts of the conversation with a summary, inject current information, or hide tools that do not apply. The policy changes only the prompt and leaves the state as it is.</p>
 <pre><code class="language-mermaid">flowchart TB
     System["System prompt"]
     Skills["Skills"]
@@ -1136,7 +1145,7 @@ class RunState:
 state = RunState(
     system="You are a helpful assistant.",
     messages=conversation,
-    usage=Usage(input_tokens=90, output_tokens=25, cost=0.0003, seconds=0.2),
+    usage=Usage(input_tokens=270, output_tokens=40, cost=0.0009, seconds=1.5),
     metadata={"model": "fake"},
 )
 # endregion
@@ -1158,8 +1167,9 @@ class AddTime(ContextPolicy):
 
 print(asyncio.run(AddTime().prepare(state, prompt)).system)
 </code></pre>
+<p><em>Snippet 10: The context policy interface and a policy that adds the current time.</em></p>
 <h3>Loop</h3>
-<p>The loop advances the state one step at a time. One step builds a prompt, calls the model and appends the response. If the response contains tool calls, the loop executes them, in parallel when possible, appends the results and takes another step. Otherwise the run ends. Along the way the loop emits events to the event bus, and each tool call passes through the bus before it is executed, so the bus can allow, deny or replace it (see Events below).</p>
+<p>The loop advances the state one step at a time. One step builds a prompt, calls the model and appends the response. If the response contains tool calls, the loop executes them, appends the results and takes another step. Otherwise the run ends. Along the way the loop emits events to the event bus, and each tool call passes through the bus before it is executed, so the bus can allow, deny or replace it (see Events below).</p>
 <pre><code class="language-mermaid">%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .labelBkg { background-color: transparent; }"}}%%
 flowchart TB
     Start(["Task"]) --> Build["Build prompt"]
@@ -1257,7 +1267,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 @dataclass
 class RunState:
@@ -1291,7 +1301,7 @@ class Loop(ABC):
         """Take steps until a stop condition."""
 
 # Example: a simple loop, run in the Agent example below
-# The event bus is defined in the Events section below.
+# The event bus is defined in the Events section.
 async def emit(harness, kind, data):
     if harness.events:
         await harness.events.emit(Event(kind, data))
@@ -1312,6 +1322,8 @@ class SimpleLoop(Loop):
         harness.budget.charge(response.usage)
         state.usage.input_tokens += response.usage.input_tokens
         state.usage.output_tokens += response.usage.output_tokens
+        state.usage.cost += response.usage.cost
+        state.usage.seconds += response.usage.seconds
         state.messages.append(Message("assistant", response.content))
 
         # No tool calls: the model has finished, the run ends.
@@ -1348,7 +1360,8 @@ class SimpleLoop(Loop):
     async def run(self, state, model, harness):
         while await self.step(state, model, harness):
             pass
-        reason = "budget" if harness.budget.exhausted() else "end_turn"
+        # A run that ends on tool results was stopped by the budget.
+        reason = "budget" if state.messages[-1].role == "user" else "end_turn"
         # The answer is the text of the last message, without thinking.
         last = state.messages[-1].content
         answer = "".join(b.text for b in last if isinstance(b, Text))
@@ -1356,6 +1369,7 @@ class SimpleLoop(Loop):
 
 print("SimpleLoop is ready. It runs in the Agent example in section 6.")
 </code></pre>
+<p><em>Snippet 11: The loop interface and a simple loop.</em></p>
 <h3>Stop conditions and budget</h3>
 <p>A run ends when:</p>
 <ul>
@@ -1365,6 +1379,7 @@ print("SimpleLoop is ready. It runs in the Agent example in section 6.")
 <li>The run is cancelled from outside.</li>
 </ul>
 <p>The budget is required, so every agent has a guaranteed end, even when the model never stops calling tools.</p>
+<p><code>SimpleLoop</code> above tells apart only two of these: a finished turn and an exhausted budget. It reports a cut-off or a refusal as a finished turn and has no cancellation.</p>
 <pre><code class="language-python"># region Needed from earlier sections
 from dataclasses import dataclass
 from typing import Literal
@@ -1449,6 +1464,7 @@ budget = StepBudget(max_steps=1)
 budget.charge(response.usage)
 print("exhausted:", budget.exhausted())
 </code></pre>
+<p><em>Snippet 12: The budget interface and a budget that counts model calls.</em></p>
 <h3>Events</h3>
 <p>The loop emits an event at each fixed point of a step: before a model call, after a response, before a tool call and after a tool result. Handlers attached to the event bus observe these events, for logging, tracing or a user interface. Before a tool is executed, the bus can also intercept the call: allow it, deny it, or replace it with a changed call. Permission checks, human approval and safety limits are built this way, outside the loop.</p>
 <pre><code class="language-mermaid">%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .labelBkg { background-color: transparent; }"}}%%
@@ -1514,6 +1530,7 @@ asyncio.run(bus.emit(Event("tool_call", {"name": "bash", "command": "ls"})))
 call = ToolCall("c2", "bash", {"command": "rm my-important-notes.txt"})
 print(asyncio.run(bus.intercept(call)))
 </code></pre>
+<p><em>Snippet 13: The event bus interface and a bus that prints events and denies <code>rm</code>.</em></p>
 <h3>The harness as one object</h3>
 <p>The harness collects these parts. Only the loop and the budget are required. Without tools the model can only answer in text, without a policy it sees the state as it is, and without an event bus nothing is observed and every tool call is allowed.</p>
 <pre><code class="language-python"># region Needed from earlier sections
@@ -1610,7 +1627,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 @dataclass
 class ToolOutput:
@@ -1670,7 +1687,7 @@ class Loop(ABC):
     ) -> Outcome:
         """Take steps until a stop condition."""
 
-# The event bus is defined in the Events section below.
+# The event bus is defined in the Events section.
 async def emit(harness, kind, data):
     if harness.events:
         await harness.events.emit(Event(kind, data))
@@ -1691,6 +1708,8 @@ class SimpleLoop(Loop):
         harness.budget.charge(response.usage)
         state.usage.input_tokens += response.usage.input_tokens
         state.usage.output_tokens += response.usage.output_tokens
+        state.usage.cost += response.usage.cost
+        state.usage.seconds += response.usage.seconds
         state.messages.append(Message("assistant", response.content))
 
         # No tool calls: the model has finished, the run ends.
@@ -1727,7 +1746,8 @@ class SimpleLoop(Loop):
     async def run(self, state, model, harness):
         while await self.step(state, model, harness):
             pass
-        reason = "budget" if harness.budget.exhausted() else "end_turn"
+        # A run that ends on tool results was stopped by the budget.
+        reason = "budget" if state.messages[-1].role == "user" else "end_turn"
         # The answer is the text of the last message, without thinking.
         last = state.messages[-1].content
         answer = "".join(b.text for b in last if isinstance(b, Text))
@@ -1802,8 +1822,9 @@ harness = Harness(
 )
 print(harness)
 </code></pre>
+<p><em>Snippet 14: The harness, made of the examples above.</em></p>
 <h2>6. Agent</h2>
-<p>An agent is a model, a system prompt and a harness, put together. It owns one state and continues it on every run, so the same agent can be given several tasks in a row and remember the earlier ones.</p>
+<p>An agent is a model, a system prompt and a harness, put together. It owns one state and continues it on every run, so the same agent can be given several tasks in a row and remember the earlier ones. The budget is not reset between runs, so it limits all the runs of one agent together.</p>
 <pre><code class="language-python"># region Needed from earlier sections
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
@@ -1898,7 +1919,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 class FakeModel(Model):
     async def complete(self, prompt):
@@ -1969,7 +1990,7 @@ class Loop(ABC):
     ) -> Outcome:
         """Take steps until a stop condition."""
 
-# The event bus is defined in the Events section below.
+# The event bus is defined in the Events section.
 async def emit(harness, kind, data):
     if harness.events:
         await harness.events.emit(Event(kind, data))
@@ -1990,6 +2011,8 @@ class SimpleLoop(Loop):
         harness.budget.charge(response.usage)
         state.usage.input_tokens += response.usage.input_tokens
         state.usage.output_tokens += response.usage.output_tokens
+        state.usage.cost += response.usage.cost
+        state.usage.seconds += response.usage.seconds
         state.messages.append(Message("assistant", response.content))
 
         # No tool calls: the model has finished, the run ends.
@@ -2026,7 +2049,8 @@ class SimpleLoop(Loop):
     async def run(self, state, model, harness):
         while await self.step(state, model, harness):
             pass
-        reason = "budget" if harness.budget.exhausted() else "end_turn"
+        # A run that ends on tool results was stopped by the budget.
+        reason = "budget" if state.messages[-1].role == "user" else "end_turn"
         # The answer is the text of the last message, without thinking.
         last = state.messages[-1].content
         answer = "".join(b.text for b in last if isinstance(b, Text))
@@ -2114,6 +2138,7 @@ class Agent:
 agent = Agent(FakeModel(), "You are a helpful assistant.", harness)
 print(asyncio.run(agent.run("How many lines does notes.txt have?")))
 </code></pre>
+<p><em>Snippet 15: The agent, run on the fake model.</em></p>
 <pre><code class="language-mermaid">%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 20, "subGraphTitleMargin": {"top": 12, "bottom": 12}}}}%%
 flowchart TB
     Model["Model"]
@@ -2143,7 +2168,7 @@ flowchart TB
     Sub --> Search["web_search"]
 </code></pre>
 <p><em>Graph 9: A parent agent that uses a research agent as a tool.</em></p>
-<p>This gives sub-agents, parallel sub-tasks, recursion and a different model for each sub-agent, with no new concepts. A sub-agent gets its own budget, created with <code>Budget.child()</code> and bounded by what is left of the parent's, so a runaway sub-agent cannot use up the parent.</p>
+<p>This gives sub-agents, parallel sub-tasks, recursion and a different model for each sub-agent, with no new concepts. A sub-agent gets its own budget, so a runaway sub-agent cannot use up the parent. <code>Budget.child()</code> creates a budget bounded by what is left of the parent's; the example in section 9 gives the sub-agent a separate fixed budget instead.</p>
 <h2>8. How the components work together</h2>
 <p>The diagram follows one step of the loop from top to bottom. Each box is a component and each label is the call or the data passed to the next one.</p>
 <pre><code class="language-mermaid">%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .labelBkg { background-color: transparent; }"}}%%
@@ -2163,7 +2188,7 @@ flowchart TB
         Policy -->|"prompt"| Model
         Model -->|"response, appended to the state"| Budget
         Budget -->|"tool calls"| Tools
-        Events -.->|"allow / deny / modify&#x3C;br/>each call and result"| Tools
+        Events -.->|"allow / deny / replace&#x3C;br/>each tool call"| Tools
     end
 
     Tools -.->|"results appended, next step"| State
@@ -2177,14 +2202,14 @@ flowchart TB
 <li>The client gives the agent a task. The agent appends it to the state as a user message and starts the loop.</li>
 <li>The loop builds a prompt from the state and the tool definitions, and the context policy adjusts it.</li>
 <li>The model returns a response. The loop appends it to the state and charges its usage to the budget.</li>
-<li>If the response contains tool calls, the loop asks the event bus to intercept each call, executes the allowed ones, lets the bus intercept each result and appends the results to the state.</li>
+<li>If the response contains tool calls, the loop asks the event bus to intercept each call, executes the allowed ones and appends the results to the state.</li>
 <li>Steps 2 to 4 repeat until a stop condition is reached.</li>
 <li>The loop returns the outcome: the final answer, the reason the run ended and the usage.</li>
 </ol>
 <h2>9. Example: a home assistant</h2>
 <p>The home assistant is an agent that controls a home on request. It turns lights on and off, plays music, reads the temperature inside and outside, and checks the weather forecast.</p>
 <h3>What it does</h3>
-<p>A request from a resident goes into the assistant. Actions in the home and a reply come out of it.</p>
+<p>A request from a resident goes into the assistant. Actions in the home and a reply come out of it. The logs below are simplified: the example at the end of this section prints each tool call and its result on separate lines.</p>
 <p>A simple command, one tool call:</p>
 <pre><code class="language-text">21:05  user       Turn off the living room lights.
 21:05  assistant  lights_off("living room")
@@ -2192,10 +2217,10 @@ flowchart TB
 </code></pre>
 <p>A question that needs several readings before the answer:</p>
 <pre><code class="language-text">13:20  user       Should I open the window?
-13:20  assistant  get_temperature("inside"): 24°C
-13:20  assistant  get_temperature("outside"): 18°C
-13:20  assistant  get_forecast("today"): sunny, no rain
-13:20  assistant  Yes. It is 24°C inside and 18°C outside, and no rain is expected today.
+13:20  assistant  get_temperature("inside"): 21°C
+13:20  assistant  get_temperature("outside"): 5°C
+13:20  assistant  get_forecast("today"): cloudy, rain from 14:00 to 18:00, high 8°C
+13:20  assistant  No. It is 21°C inside and only 5°C outside, and rain is expected from 14:00.
 </code></pre>
 <p>A request by mood. <code>play_music</code> needs a song name, so the assistant first asks the DJ sub-agent to pick one:</p>
 <pre><code class="language-text">19:30  user       Play something calm.
@@ -2220,7 +2245,7 @@ flowchart TB
 </ul>
 <p>The tools:</p>
 <ul>
-<li><code>lights_on(room)</code> and <code>lights_off(room)</code>: switch the lights in one room: kitchen, living room or bedroom.</li>
+<li><code>lights_on(room)</code> and <code>lights_off(room)</code>: switch the lights in one room (kitchen, living room or bedroom).</li>
 <li><code>play_music(song)</code>: plays a song by its name.</li>
 <li><code>stop_music()</code>: stops the music.</li>
 <li><code>get_temperature(where)</code>: the temperature "inside" or "outside", in °C.</li>
@@ -2280,6 +2305,7 @@ You receive a request, such as a mood or an occasion. Pick one well-known song t
 Answer with the song name and the artist only, for example: "Clair de Lune" by Debussy.
 """
 </code></pre>
+<p><em>Snippet 16: The system prompts of the assistant and the DJ.</em></p>
 <h3>The home</h3>
 <p>The example runs without real devices. <code>Home</code> simulates them: the lights in each room, the song that is playing, the two thermometers and the forecast. It also holds the current time, so that a whole day can be run in a few seconds. The tools, the policy and the event bus below all read or change the same <code>Home</code>.</p>
 <pre><code class="language-python">from dataclasses import dataclass, field
@@ -2305,6 +2331,7 @@ class Home:
 home = Home(now=datetime(2026, 11, 23, 7, 15))
 print(home)
 </code></pre>
+<p><em>Snippet 17: The simulated home.</em></p>
 <h3>Tools</h3>
 <p>Each tool is a definition and a handler that acts on the home. The <code>enum</code> lists in the input schemas tell the model the only valid rooms, places and days.</p>
 <pre><code class="language-python"># region Needed from earlier sections
@@ -2460,6 +2487,7 @@ print(asyncio.run(GetTemperature(home).execute({"where": "outside"})))
 print(asyncio.run(PlayMusic(home).execute({"song": "Here Comes the Sun"})))
 print(home.lights, home.song)
 </code></pre>
+<p><em>Snippet 18: The tools of the home assistant.</em></p>
 <h3>Context policy</h3>
 <p><code>HomeStatusPolicy</code> adds the current time and the state of the home to the system prompt before every model call. The model knows which lights are on without calling a tool, and the state in the prompt is always current, even within one run.</p>
 <pre><code class="language-python"># region Needed from earlier sections
@@ -2567,6 +2595,7 @@ home.lights["kitchen"] = True
 prompt = Prompt("You are a home assistant.", [], [])
 print(asyncio.run(HomeStatusPolicy(home).prepare(None, prompt)).system)
 </code></pre>
+<p><em>Snippet 19: The context policy of the home assistant.</em></p>
 <h3>Events</h3>
 <p><code>HomeEvents</code> does two jobs. It prints a log line for every tool call and every result, and it denies <code>play_music</code> during quiet hours. A denied call is not executed: the model gets an error result with the reason, and tells the resident.</p>
 <pre><code class="language-python"># region Needed from earlier sections
@@ -2580,11 +2609,6 @@ class ToolCall:
     id: str
     name: str
     input: dict
-
-# The event bus is defined in the Events section below.
-async def emit(harness, kind, data):
-    if harness.events:
-        await harness.events.emit(Event(kind, data))
 
 @dataclass
 class Event:
@@ -2667,6 +2691,7 @@ print(asyncio.run(events.intercept(call)))
 home.now = datetime(2026, 11, 23, 9, 0)
 print(asyncio.run(events.intercept(call)))
 </code></pre>
+<p><em>Snippet 20: The event bus of the home assistant, with the quiet hours rule.</em></p>
 <h3>The DJ as a tool</h3>
 <p><code>AgentTool</code> turns an agent into a tool, as described in section 7. It starts a new agent for every call, so each call runs with a fresh state and a fresh budget. The example runs the DJ on a fake model.</p>
 <pre><code class="language-python"># region Needed from earlier sections
@@ -2752,7 +2777,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 @dataclass
 class ToolOutput:
@@ -2801,7 +2826,7 @@ class Loop(ABC):
     ) -> Outcome:
         """Take steps until a stop condition."""
 
-# The event bus is defined in the Events section below.
+# The event bus is defined in the Events section.
 async def emit(harness, kind, data):
     if harness.events:
         await harness.events.emit(Event(kind, data))
@@ -2822,6 +2847,8 @@ class SimpleLoop(Loop):
         harness.budget.charge(response.usage)
         state.usage.input_tokens += response.usage.input_tokens
         state.usage.output_tokens += response.usage.output_tokens
+        state.usage.cost += response.usage.cost
+        state.usage.seconds += response.usage.seconds
         state.messages.append(Message("assistant", response.content))
 
         # No tool calls: the model has finished, the run ends.
@@ -2858,7 +2885,8 @@ class SimpleLoop(Loop):
     async def run(self, state, model, harness):
         while await self.step(state, model, harness):
             pass
-        reason = "budget" if harness.budget.exhausted() else "end_turn"
+        # A run that ends on tool results was stopped by the budget.
+        reason = "budget" if state.messages[-1].role == "user" else "end_turn"
         # The answer is the text of the last message, without thinking.
         last = state.messages[-1].content
         answer = "".join(b.text for b in last if isinstance(b, Text))
@@ -2993,6 +3021,7 @@ pick_song = AgentTool(
 print(pick_song.definition)
 print(asyncio.run(pick_song.execute({"task": "a calm song for the morning"})))
 </code></pre>
+<p><em>Snippet 21: A tool that runs an agent, and the DJ on a fake model.</em></p>
 <h3>Composition</h3>
 <p>The whole assistant, put together from the blocks above and run on Claude Haiku 5.5. Both agents share one model object. Each request starts a new assistant with a fresh state and a fresh 8-step budget, and the home keeps its state between requests.</p>
 <p>Running the example requires an Anthropic API key in the <code>ANTHROPIC_API_KEY</code> environment variable. The whole day costs less than one cent.</p>
@@ -3084,7 +3113,7 @@ class Model(ABC):
 
     @abstractmethod
     def capabilities(self) -> Capabilities:
-        """What the model supports: context window, tools, images."""
+        """What the model supports: context window and tool calling."""
 
 @dataclass
 class ToolOutput:
@@ -3133,7 +3162,7 @@ class Loop(ABC):
     ) -> Outcome:
         """Take steps until a stop condition."""
 
-# The event bus is defined in the Events section below.
+# The event bus is defined in the Events section.
 async def emit(harness, kind, data):
     if harness.events:
         await harness.events.emit(Event(kind, data))
@@ -3154,6 +3183,8 @@ class SimpleLoop(Loop):
         harness.budget.charge(response.usage)
         state.usage.input_tokens += response.usage.input_tokens
         state.usage.output_tokens += response.usage.output_tokens
+        state.usage.cost += response.usage.cost
+        state.usage.seconds += response.usage.seconds
         state.messages.append(Message("assistant", response.content))
 
         # No tool calls: the model has finished, the run ends.
@@ -3190,7 +3221,8 @@ class SimpleLoop(Loop):
     async def run(self, state, model, harness):
         while await self.step(state, model, harness):
             pass
-        reason = "budget" if harness.budget.exhausted() else "end_turn"
+        # A run that ends on tool results was stopped by the budget.
+        reason = "budget" if state.messages[-1].role == "user" else "end_turn"
         # The answer is the text of the last message, without thinking.
         last = state.messages[-1].content
         answer = "".join(b.text for b in last if isinstance(b, Text))
@@ -3646,17 +3678,18 @@ day = [
     ("21:05", "Turn off all the lights and stop the music."),
     ("23:10", 'Play "Thunderstruck".'),
 ]
-for time, request in day:
-    hour, minute = map(int, time.split(":"))
+for clock, request in day:
+    hour, minute = map(int, clock.split(":"))
     home.now = home.now.replace(hour=hour, minute=minute)
-    print(f"{time}  user       {request}")
+    print(f"{clock}  user       {request}")
     outcome = asyncio.run(new_assistant(home).run(request))
-    print(f"{time}  assistant  {outcome.answer}\n")
+    print(f"{clock}  assistant  {outcome.answer}\n")
 </code></pre>
+<p><em>Snippet 22: The whole home assistant, run through one day.</em></p>
 <h3>A run: good morning</h3>
-<p>At 7:15 the resident says "Good morning." The system prompt defines the morning routine, so the model knows which steps to take. The run takes four steps:</p>
+<p>At 07:15 the resident says "Good morning." The system prompt defines the morning routine, so the model knows which steps to take. The run takes four steps:</p>
 <ol>
-<li>The model asks for the three readings at once. They do not depend on each other, so the loop executes them in parallel.</li>
+<li>The model asks for the three readings at once, in one response, because they do not depend on each other.</li>
 <li>The model turns on the kitchen lights and asks the DJ for a morning song.</li>
 <li>The model plays the song the DJ picked. This step depends on the result of the previous one.</li>
 <li>The model has everything it needs and answers with the briefing.</li>
@@ -3669,13 +3702,13 @@ for time, request in day:
     participant D as DJ
 
     U->>H: run("Good morning.")
-    Note over H,T: Step 1: three readings in parallel
+    Note over H,T: Step 1: three readings in one response
     H->>M: prompt (status, task)
     M-->>H: 3 tool calls
     H->>T: get_temperature("inside")
     H->>T: get_temperature("outside")
     H->>T: get_forecast("today")
-    T-->>H: 19°C, 4°C, rain from 14:00
+    T-->>H: 21°C, 5°C, rain from 14:00
     Note over H,D: Step 2: lights and a song name
     H->>M: prompt (+ results)
     M-->>H: lights_on, pick_song
@@ -3689,11 +3722,11 @@ for time, request in day:
     Note over H,M: Step 4: the briefing
     H->>M: prompt (+ result)
     M-->>H: final answer
-    H-->>U: "Good morning. It is 19°C..."
+    H-->>U: "Good morning. It is 21°C..."
 </code></pre>
 <p><em>Graph 12: The morning routine, in four steps.</em></p>
 <p>The final answer:</p>
-<pre><code class="language-text">Good morning. It is 19°C inside and 4°C outside, and rain is expected from 14:00, so take an umbrella. The kitchen lights are on and "Here Comes the Sun" is playing.
+<pre><code class="language-text">Good morning. It is 21°C inside and 5°C outside, and rain is expected from 14:00, so take an umbrella. The kitchen lights are on and "Here Comes the Sun" is playing.
 </code></pre>
 <h3>Building other agents from the same blocks</h3>
 <p>Each change below touches one component and leaves the rest of the assistant as it is:</p>
@@ -3716,9 +3749,9 @@ for time, request in day:
 <h2>10. Principles</h2>
 <ul>
 <li>Each component exposes a narrow interface and depends only on the shared data and on the interfaces of other components.</li>
-<li>Each component changes for one reason: the model when models or where they run change, the loop when agent behaviour changes and tools when capabilities change.</li>
+<li>Each component changes for one reason: the model when models or where they run change, the harness when agent behaviour changes and tools when capabilities change.</li>
 <li>Components exchange data only, and the state of a run is data.</li>
 <li>Every component can be replaced and tested on its own, against fakes of the components around it.</li>
 </ul>
 <h2>11. Not covered here</h2>
-<p>These topics are left out of the article: scheduling and rate limits shared by many agents, persistence of runs, messages that arrive while a run is going, cancellation, and starting and closing components that hold connections or processes. All of them are implemented in <a href="https://github.com/frycz/modular-agents">modular-agents</a> and described in its <a href="https://frycz.github.io/modular-agents/">documentation</a>. A model registry and routing between models are not covered there either.</p></article><nav class="article-nav"><a href="/blog/">← <!-- -->Back to all posts</a></nav></main><aside class="mdr-toc" id="toc" hidden="" aria-label="Contents"><div class="mdr-toc-head">Contents</div><nav class="mdr-toc-list"></nav></aside><footer class="site-footer" role="contentinfo"><div class="site-footer-row"><p class="muted">© <!-- -->2026<!-- --> Adam Sawicki</p><p class="muted build-date">Build: 2026-12-07 11:43 CET</p></div></footer></div></div><div id="gatsby-announcer" style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0" aria-live="assertive" aria-atomic="true"></div></div><script id="gatsby-script-loader">/*<![CDATA[*/window.pagePath="/blog/modular-agents-architecture/";window.___webpackCompilationHash="bb753459606cf1b8d876";/*]]>*/</script><script id="gatsby-chunk-mapping">/*<![CDATA[*/window.___chunkMapping={"app":["/app-2c483b5a58d54a9f6352.js"],"component---src-pages-404-js":["/component---src-pages-404-js-a208b3b7590e08dfd53b.js"],"component---src-pages-blog-js":["/component---src-pages-blog-js-2413aca91a56533a2ff9.js"],"component---src-pages-index-js":["/component---src-pages-index-js-9b57e9c8f4cef0ff24f5.js"],"component---src-pages-projects-js":["/component---src-pages-projects-js-2dde97ec75080e36cef3.js"],"component---src-templates-blog-post-js":["/component---src-templates-blog-post-js-8e0ba231b86dac170551.js"],"component---src-templates-project-js":["/component---src-templates-project-js-7475b8a06532173d43a0.js"]};/*]]>*/</script><script src="/app-2c483b5a58d54a9f6352.js" async=""></script><script src="/framework-3e69cd17d5f49cd55147.js" async=""></script><script src="/webpack-runtime-8a5c984bdc7e56bcd985.js" async=""></script></body></html>
+<p>These topics are left out of the article: scheduling and rate limits shared by many agents, persistence of runs, messages that arrive while a run is going, cancellation, and starting and closing components that hold connections or processes. All of them are implemented in <a href="https://github.com/frycz/modular-agents">modular-agents</a> and described in its <a href="https://frycz.github.io/modular-agents/">documentation</a>. A model registry and routing between models are not covered there.</p></article><nav class="article-nav"><a href="/blog/">← <!-- -->Back to all posts</a></nav></main><aside class="mdr-toc" id="toc" hidden="" aria-label="Contents"><div class="mdr-toc-head">Contents</div><nav class="mdr-toc-list"></nav></aside><footer class="site-footer" role="contentinfo"><div class="site-footer-row"><p class="muted">© <!-- -->2026<!-- --> Adam Sawicki</p><p class="muted build-date">Build: 2026-12-07 12:15 CET</p></div></footer></div></div><div id="gatsby-announcer" style="position:absolute;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0" aria-live="assertive" aria-atomic="true"></div></div><script id="gatsby-script-loader">/*<![CDATA[*/window.pagePath="/blog/modular-agents-architecture/";window.___webpackCompilationHash="4c0cbf8756a3640865fc";/*]]>*/</script><script id="gatsby-chunk-mapping">/*<![CDATA[*/window.___chunkMapping={"app":["/app-2c483b5a58d54a9f6352.js"],"component---src-pages-404-js":["/component---src-pages-404-js-a208b3b7590e08dfd53b.js"],"component---src-pages-blog-js":["/component---src-pages-blog-js-2413aca91a56533a2ff9.js"],"component---src-pages-index-js":["/component---src-pages-index-js-9b57e9c8f4cef0ff24f5.js"],"component---src-pages-projects-js":["/component---src-pages-projects-js-2dde97ec75080e36cef3.js"],"component---src-templates-blog-post-js":["/component---src-templates-blog-post-js-8e0ba231b86dac170551.js"],"component---src-templates-project-js":["/component---src-templates-project-js-7475b8a06532173d43a0.js"]};/*]]>*/</script><script src="/app-2c483b5a58d54a9f6352.js" async=""></script><script src="/framework-3e69cd17d5f49cd55147.js" async=""></script><script src="/webpack-runtime-9e981bfefdf878b3322d.js" async=""></script></body></html>
