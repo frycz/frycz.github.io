@@ -17,8 +17,8 @@ const OUT_DIR = path.join(ROOT, "content", "blog");
 const ARTICLES = [
   {
     source: "../composite-agents/modular-agent.md",
-    slug: "modular-agent",
-    title: "Modular Agent Architecture",
+    slug: "modular-agents-architecture",
+    title: "Modular Agents Architecture",
     date: "2026-11-22",
     description:
       "The components an LLM agent consists of, the interfaces between them, and how they compose: " +

@@ -201,7 +201,7 @@ test.describe("Contents on a narrow screen", () => {
 // A synced article: its code blocks carry region markers that the markdown renderer knows nothing
 // about, so the folds are made in the browser.
 test.describe("Folded code regions", () => {
-  const POST_WITH_REGIONS = "/blog/modular-agent";
+  const POST_WITH_REGIONS = "/blog/modular-agents-architecture";
   const folded = ".code-block:has(details.code-region)";
 
   test("a block with region markers arrives folded", async ({ page }) => {
