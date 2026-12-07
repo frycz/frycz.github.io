@@ -1,9 +1,12 @@
 const path = require("path");
 const webpack = require("webpack");
 
+// Computed once for the whole build. The hook below runs once for the JavaScript bundle and
+// again for the HTML, and a date taken inside it differs between the two whenever the build
+// crosses a minute, which breaks hydration on every page.
+const buildDate = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Warsaw" }).slice(0, 16) + " CET";
+
 exports.onCreateWebpackConfig = ({ actions, stage, loaders }) => {
-  const now = new Date();
-  const buildDate = now.toLocaleString("sv-SE", { timeZone: "Europe/Warsaw" }).slice(0, 16) + " CET";
   actions.setWebpackConfig({
     plugins: [
       new webpack.DefinePlugin({
