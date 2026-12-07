@@ -22,9 +22,9 @@ The architecture is technology agnostic. Interfaces are written in Python only a
 
 What to expect: the article shows concepts for educational purposes only. Yet, the overall architecture is very close to what exisiting Agent SDKs implement.
 
-The concrete examples are intentionally simple are not ready for production use, the goal is to understand how AI agents work under the hood. Once you understand them, you will recognise the same components in production-ready solutions: skills, tool calls, memory, agents spawning, context compaction, sandboxes and more.
-
 Treat the architecture presented here as a starting point. Production-ready agents can be built on top of its concepts rather that starting from the beginning.
+
+You can paste the examples to the python console or put to a script file and run them. They are intentionally simple are not ready for production use, the goal is to understand how AI agents work under the hood. Once you understand them, you will recognise the same concepts like skills, tool calls, memory, agents spawning, context compaction, sandboxes and more in production-ready solutions.
 
 The code in this article is kept short on purpose. A fuller Python implementation of the same architecture is in the [modular-agents](https://github.com/frycz/modular-agents) repository: the same components under the same names, with streaming, cancellation, persistence and more examples. Its interfaces are richer than the ones shown here, so the snippets from this article do not run against it unchanged. The README [lists the differences](https://github.com/frycz/modular-agents#from-the-article-to-the-package).
 
