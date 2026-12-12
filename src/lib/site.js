@@ -6,7 +6,7 @@ const site = {
   title: "Adam Sawicki — Software Engineer",
   description: "Building reliable systems.",
   author: "Adam Sawicki",
-  siteUrl: "https://frycz.github.io",
+  siteUrl: "https://frycz.dev",
 };
 
 module.exports = site;
