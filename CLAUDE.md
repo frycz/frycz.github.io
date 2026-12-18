@@ -14,6 +14,10 @@ After any `npm ci`, run `npm run clean` and stop any `gatsby serve` still holdin
 
 Before any push, check that the browser console is clean on a real article page under `npm run build && npm run serve`. The development server is not evidence: it does not use the same build, and the failures that reach production tend to show up only in the production one.
 
+# Synced articles
+
+Only `modular-agents-architecture.md` is synced from its source (`../composite-agents/modular-agent.md`) by `scripts/sync-articles.js`. Every other post in `content/blog/`, including the "State of AI Agents: End of 2026" series, is edited directly in this repository. Do not add those posts to the sync manifest, and do not edit their drafts in the notes repository to change the published post.
+
 # No hacks against md-reader
 
 `md-reader` (github:frycz/md-reader) is a dependency of this project. If a change would require hacking around md-reader (patching it, overriding its internals, monkey-patching its output, fighting its CSS or DOM, and so on), do not implement the hack. Stop and work with the human to figure out a new approach instead.
