@@ -5,9 +5,9 @@ slug: "does-a-semantic-layer-help-ai-agents"
 description: "I tested four tiers of documentation on an AI agent writing SQL: 23% correct with the schema alone, 87% with full documentation, over 432 runs of Claude Haiku 4.5."
 ---
 
-![Animated diagram of the experiment: an AI agent answers a question against a warehouse full of traps, and each added tier of documentation defuses more traps until the answer is correct](/images/semantic-tiers-eval/tiers-animation.webp)
-
 I have been experimenting with data agents a lot recently. Semantic layers are necessary for the agents to work, that's for sure. What I was more interested in is how different knowledge tiers influence data agent accuracy. Instead of guessing, I ran a small experiment where I asked an agent questions while providing access to one or more layers of knowledge: database schema, data dictionary, business definitions and team knowledge. Does a semantic layer help AI agents write SQL?
+
+![Animated diagram of the experiment: an AI agent answers a question against a warehouse full of traps, and each added tier of documentation defuses more traps until the answer is correct](/images/semantic-tiers-eval/tiers-animation.webp)
 
 In this experiment, yes, and the type of documentation mattered. An AI agent (Claude Haiku 4.5) answered business questions by writing SQL against a retail warehouse. With the database schema alone, 23% of its answers were correct. Accuracy barely moved with a data dictionary (25%), jumped to 74% once business definitions were added, and reached 87% with team knowledge. The experiment consisted of 432 runs. Its main limitation was that the warehouse was synthetic and that the traps, the documentation, the questions and the answer key shared one author (me :)). The results therefore showed whether an agent applied documented rules, not how much the documentation of a typical company would help.
 
