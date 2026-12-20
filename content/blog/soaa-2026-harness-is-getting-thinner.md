@@ -80,6 +80,6 @@ Nobody really knows how widely model routing is used in production. There's no r
 - What stays is tied to the system's own tools, data, permissions and verification.
 - The core is a plain loop inside a general harness, shipped by both leading labs as their agent runtime.
 
-One structural rule made it through the simplification, and it's about how work is split between several agents. That's the topic of the next article, "Reads in parallel, writes in one place".
+One structural rule made it through the simplification, and it's about how work is split between several agents. That's the topic of the next article, [Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
