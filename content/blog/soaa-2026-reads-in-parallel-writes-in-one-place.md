@@ -67,6 +67,6 @@ One thing the rule doesn't cover is cost. Parallel reads multiply token usage, a
 - Task structure decides whether decomposition helps.
 - Multi-agent failures are mostly design failures in specification and coordination.
 
-Clean context windows help subagents because context is the binding constraint of the whole agent. That's the topic of the next article, "Context is the binding constraint".
+Clean context windows help subagents because context is the binding constraint of the whole agent. That's the topic of the next article, [Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner).
