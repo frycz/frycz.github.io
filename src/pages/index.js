@@ -8,22 +8,24 @@ const IndexPage = ({ data }) => {
   const posts = data.posts.edges;
 
   return (
-    <Layout subtitle="Building reliable systems.">
+    <Layout subtitle="Building reliable AI agents.">
       <section aria-labelledby="about-heading">
         <h2 id="about-heading">About me</h2>
         <p>
           I am a software engineer with over 13 years of professional
-          experience. During that time, I worked on a variety of web-oriented
-          projects with different architectures, approaches and technologies.
-          Examples are: medical software, e-commerce platforms, ETL pipelines
-          and more. Thanks to that, I got a solid understanding of web
-          development challenges and I feel comfortable working across the full
-          application stack - both front-end and back-end. I have also written C
-          and C++, so I am no stranger to low-level memory management and
-          optimization.
+          experience, currently focused on AI engineering: building and
+          evaluating AI agents. During that time, I worked on a variety of
+          web-oriented projects with different architectures, approaches and
+          technologies. Examples are: medical software, e-commerce platforms,
+          ETL pipelines and more. Thanks to that, I got a solid understanding
+          of web development challenges and I feel comfortable working across
+          the full application stack - both front-end and back-end. I have also
+          written C and C++, so I am no stranger to low-level memory management
+          and optimization. These days I work mostly with Python, TypeScript,
+          Node.js and React.
         </p>
         <p>
-          In my current project (an ETL pipeline) I design and implement
+          In my current project (ETL and data pipelines) I design and implement
           technical strategies, lead engineering teams through feature delivery,
           and mentor developers as they grow. I lead those teams AI-first —
           coding agents do a large share of the implementation, and my job is
@@ -33,9 +35,13 @@ const IndexPage = ({ data }) => {
           performance optimization and security.
         </p>
         <p>
-          In my free time I experiment with AI by building small tools and apps,
-          watching where coding agents really break and working out what
-          actually makes them reliable. The pet project I am proudest of is{" "}
+          In my free time I build AI agents that query data to answer business
+          questions, and I publish small, reproducible LLM evaluations here, for
+          example on{" "}
+          <Link to="/blog/does-a-semantic-layer-help-ai-agents/">
+            how much a semantic layer helps an agent write SQL
+          </Link>
+          . The pet project I am proudest of is{" "}
           <a href="https://www.geotraders.app">GeoTraders</a> — a GPS-based
           mobile app I built and still maintain, where people send
           “treasures” on tour and follow them as they travel. I also
@@ -46,7 +52,8 @@ const IndexPage = ({ data }) => {
       <section aria-labelledby="work-heading">
         <h2 id="work-heading">Work experience</h2>
         <ul className="inline">
-          <li>Staff Software Engineer @ Adverity, 2022 - present.</li>
+          <li>Staff AI Engineer @ Adverity, 2026 - present.</li>
+          <li>Staff Software Engineer @ Adverity, 2022 - 2026.</li>
           <li>Senior Software Engineer @ Adverity, 2020 - 2022.</li>
           <li>Senior Software Engineer @ Symphony Solutions, 2019 - 2020.</li>
           <li>Software Engineer @ Symphony Solutions, 2017 - 2019.</li>
@@ -76,7 +83,8 @@ const IndexPage = ({ data }) => {
       <section aria-labelledby="blog-heading">
         <h2 id="blog-heading">Blog</h2>
         <p>
-          I occasionally write about software development, tools, and workflows.
+          I write about software development, mostly about building and evaluating
+          AI agents.
         </p>
         <ul className="inline">
           {posts.map(({ node }) => (
@@ -129,7 +137,7 @@ export default IndexPage;
 
 export const Head = ({ location }) => (
   <Seo
-    description="Software engineer with 13+ years of experience, writing about AI engineering, coding agents, tools and workflows."
+    description="Software engineer with 13+ years of experience, now focused on AI engineering: building and evaluating AI agents. Writing about software development, LLM evaluations and agent architecture."
     pathname={location.pathname}
   />
 );

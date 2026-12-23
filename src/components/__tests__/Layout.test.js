@@ -36,7 +36,7 @@ describe("Layout", () => {
   it("renders default title when not provided", () => {
     render(<Layout>Content</Layout>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Adam Sawicki — Software Engineer"
+      "Adam Sawicki — AI Engineer"
     );
   });
 

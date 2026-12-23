@@ -15,7 +15,7 @@ const Layout = ({ children, title, subtitle, date, headerNav }) => {
       <div className="mdr-layout">
         <main className="mdr-main" id="content" role="main">
           <Header
-            title={title || "Adam Sawicki — Software Engineer"}
+            title={title || "Adam Sawicki — AI Engineer"}
             subtitle={subtitle}
             date={date}
           >

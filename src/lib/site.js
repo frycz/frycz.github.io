@@ -3,8 +3,8 @@
 // rather than a GraphQL query because Gatsby's Head API runs outside the React tree, where
 // useStaticQuery is not available.
 const site = {
-  title: "Adam Sawicki — Software Engineer",
-  description: "Building reliable systems.",
+  title: "Adam Sawicki — AI Engineer",
+  description: "Building reliable AI agents.",
   author: "Adam Sawicki",
   siteUrl: "https://frycz.dev",
 };
