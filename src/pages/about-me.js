@@ -71,6 +71,56 @@ const AboutMePage = () => {
           at the gym, hike, and enjoy drip coffee.
         </p>
       </section>
+
+      <section aria-labelledby="principles-heading">
+        <h2 id="principles-heading">My principles</h2>
+        <ul>
+          <li>
+            <strong>
+              <Link to="/blog/does-a-semantic-layer-help-ai-agents/">
+                Measure, don't guess.
+              </Link>
+            </strong>{" "}
+            Run an eval before trusting a change.
+          </li>
+          <li>
+            <strong>Write down the problem.</strong> Nothing gets built until
+            the problem is defined.
+          </li>
+          <li>
+            <strong>Long-term value first.</strong> Technology is a means, not
+            the goal.
+          </li>
+          <li>
+            <strong>
+              <Link to="/blog/composition-is-the-key/">
+                Composition is the key.
+              </Link>
+            </strong>{" "}
+            Build from small, focused parts with clear boundaries.
+          </li>
+          <li>
+            <strong>Start simple, then evolve.</strong> A complex system that
+            works always grows out of a simple one that worked.
+          </li>
+          <li>
+            <strong>Go deep.</strong> Hide massive complexity behind a simple
+            interface.
+          </li>
+          <li>
+            <strong>Text is the universal interface.</strong> Anything that
+            speaks text can be automated, by humans and AI alike.
+          </li>
+          <li>
+            <strong>Keep it lean.</strong> Smaller scope and fewer dependencies
+            usually means fewer failures.
+          </li>
+          <li>
+            <strong>Keep it robust.</strong> Efficiency without resilience is
+            fragile.
+          </li>
+        </ul>
+      </section>
     </Layout>
   );
 };
