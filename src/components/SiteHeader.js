@@ -29,6 +29,7 @@ const SiteHeader = ({ railOpen = false, animated = false, onToggleRail }) => {
         <div className="mdr-spacer" />
         <nav className="site-nav" aria-label="Site">
           <Link to="/">Home</Link>
+          <Link to="/about-me">About</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/projects">Projects</Link>
           <a href="/rss.xml" title="RSS Feed">

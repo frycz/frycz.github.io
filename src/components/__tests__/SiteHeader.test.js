@@ -19,6 +19,7 @@ describe("SiteHeader", () => {
   it("links to every section of the site", () => {
     render(<SiteHeader />);
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about-me");
     expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
     expect(screen.getByRole("link", { name: "RSS" })).toHaveAttribute("href", "/rss.xml");

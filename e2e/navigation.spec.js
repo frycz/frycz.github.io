@@ -36,6 +36,21 @@ test.describe("Navigation", () => {
     await expect(page).toHaveURL("/");
   });
 
+  // The main page carries a short introduction; the full one is a page of its own, reachable
+  // from the end of the short one and from the bar.
+  test("the short introduction leads to the full one", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "More about me →" }).click();
+    await expect(page).toHaveURL(/\/about-me\/?$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("About me");
+  });
+
+  test("the bar leads to the full introduction", async ({ page }) => {
+    await page.goto("/blog");
+    await page.getByRole("link", { name: "About", exact: true }).click();
+    await expect(page).toHaveURL(/\/about-me\/?$/);
+  });
+
   test("404 page displays for invalid route", async ({ page }) => {
     await page.goto("/this-page-does-not-exist");
     await expect(page.getByText("Page not found")).toBeVisible();
@@ -55,6 +70,10 @@ test.describe("Navigation", () => {
     await expect(page).toHaveURL("/");
 
     await page.goto("/projects");
+    await page.getByRole("link", { name: "← Back to main page" }).click();
+    await expect(page).toHaveURL("/");
+
+    await page.goto("/about-me");
     await page.getByRole("link", { name: "← Back to main page" }).click();
     await expect(page).toHaveURL("/");
 
