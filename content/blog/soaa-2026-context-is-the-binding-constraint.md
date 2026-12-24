@@ -82,6 +82,6 @@ Business agents use durable-execution engines (Temporal, DBOS, Inngest, Cloudfla
 - Retrieval quality comes from the agentic loop, not from the index.
 - Procedural knowledge and agent state live in files. Business agents add durable execution on top.
 
-Tool definitions sit in the same context and fight with the task for the same budget. That's the topic of the next article, "Tools are a context budget".
+Tool definitions sit in the same context and fight with the task for the same budget. That's the topic of the next article, [Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
