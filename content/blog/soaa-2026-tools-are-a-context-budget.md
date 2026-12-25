@@ -70,6 +70,6 @@ In other words, a few kilobytes of the right context and the ability to ask a qu
 - MCP is settled plumbing, mostly used for internal systems; differentiation moved to the harness and evaluation.
 - For data agents, business context moves accuracy more than model choice.
 
-Every tool the agent can call is also something it can misuse. What the agent is allowed to do is the topic of the next article, "Security sits outside the model".
+Every tool the agent can call is also something it can misuse. What the agent is allowed to do is the topic of the next article, [Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
