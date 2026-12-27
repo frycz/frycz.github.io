@@ -76,6 +76,6 @@ On regulation, the EU's Digital Omnibus moved Annex III high-risk obligations to
 - Controls that work are deterministic and outside the model, like scoped tools, sandboxes and policy monitors.
 - Agent identity is the lagging control, and shared credentials are still common.
 
-With the harness, multi-agent design, context, tools and security in place, one question is left. Does the resulting agent actually work reliably? That's the topic of the next article, "Capability outruns reliability".
+With the harness, multi-agent design, context, tools and security in place, one question is left. Does the resulting agent actually work reliably? That's the topic of the next article, [Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
