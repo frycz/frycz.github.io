@@ -41,24 +41,6 @@ const IndexPage = ({ data }) => {
         </ul>
       </section>
 
-      <section aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <p>I like building things. Here is what I decided to publish.</p>
-        <ul className="inline">
-          {projects.map(({ node }) => (
-            <li key={node.frontmatter.slug}>
-              <Link to={`/projects/${node.frontmatter.slug}`}>
-                {node.frontmatter.title}
-              </Link>{" "}
-              - {node.frontmatter.description}
-            </li>
-          ))}
-        </ul>
-        <p>
-          <Link to="/projects">See all projects →</Link>
-        </p>
-      </section>
-
       <section aria-labelledby="blog-heading">
         <h2 id="blog-heading">Blog</h2>
         <p>
@@ -77,6 +59,24 @@ const IndexPage = ({ data }) => {
         </ul>
         <p>
           <Link to="/blog">Read all posts →</Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <p>I like building things. Here is what I decided to publish.</p>
+        <ul className="inline">
+          {projects.map(({ node }) => (
+            <li key={node.frontmatter.slug}>
+              <Link to={`/projects/${node.frontmatter.slug}`}>
+                {node.frontmatter.title}
+              </Link>{" "}
+              - {node.frontmatter.description}
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link to="/projects">See all projects →</Link>
         </p>
       </section>
 
