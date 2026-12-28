@@ -96,7 +96,7 @@ test.describe("Navigation", () => {
     await page.mouse.wheel(0, 2000);
     await expect(page.locator(".mdr-header")).toBeInViewport();
 
-    await page.getByRole("link", { name: "Blog" }).click();
+    await page.getByRole("link", { name: "Blog", exact: true }).click();
     await expect(page).toHaveURL(BLOG);
   });
 });

@@ -7,6 +7,10 @@ description: "Why parallel agents work for gathering information but not for cha
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
 
+Previous: [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner).
+
+Next: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
+
 In 2025 the question was whether to build multi-agent systems at all. By the end of 2026 the answer got narrower, and vendors and researchers mostly agree on it. Use parallel agents for gathering information, and one agent for changing anything.
 
 I will look at how we got there, what the independent evidence says, and the rule that follows from it.
@@ -69,4 +73,8 @@ One thing the rule doesn't cover is cost. Parallel reads multiply token usage, a
 
 Clean context windows help subagents because context is the binding constraint of the whole agent. That's the topic of the next article, [Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
 
-Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner).
+Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Previous: [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner).
+
+Next: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).

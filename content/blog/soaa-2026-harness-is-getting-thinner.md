@@ -7,6 +7,8 @@ description: "Why agent harnesses shrink with each model generation, what should
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series. I am starting it with the observation that harnesses are getting thinner, because I find it the most interesting one.
 
+Next: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
+
 Vercel removed 80% of its agent's tools, and the agent performed better ([We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). At the end of 2026, that doesn't surprise anyone anymore. Agent architecture has settled on a small core, which is one capable reasoning model running a tool loop inside a general harness. The scaffolding around that core gets smaller with every new model generation.
 
 I will look at why the harness is getting thinner, and at what remains once it is reduced to its essentials.
@@ -83,3 +85,5 @@ Nobody really knows how widely model routing is used in production. There's no r
 One structural rule made it through the simplification, and it's about how work is split between several agents. That's the topic of the next article, [Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
 
 Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Next: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).

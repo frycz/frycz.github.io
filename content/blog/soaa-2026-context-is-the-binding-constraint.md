@@ -7,6 +7,10 @@ description: "Why the context window is the main limit on agent quality, what 20
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
 
+Previous: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
+
+Next: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
+
 In a small pilot within a 2026 study of 23,440 agent episodes, even when agents retrieved the right fact, they acted on it only 55% of the time. Retrieving the right information and using it turned out to be two different problems.
 
 With a plain agent loop and a thin harness, the biggest lever on agent quality is simply what the model sees at each step. I will look at context engineering, why long context makes models worse, memory, retrieval, and procedural knowledge stored in files.
@@ -84,4 +88,8 @@ Business agents use durable-execution engines (Temporal, DBOS, Inngest, Cloudfla
 
 Tool definitions sit in the same context and fight with the task for the same budget. That's the topic of the next article, [Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
 
-Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
+Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Previous: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
+
+Next: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).

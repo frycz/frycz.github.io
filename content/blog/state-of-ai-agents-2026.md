@@ -5,6 +5,18 @@ slug: "state-of-ai-agents-2026"
 description: "A series on where AI agents stand at the end of 2026: how they are built, what they see, what they are allowed to do, and whether they work."
 ---
 
+**Update, 28 December 2026: the series is complete.** All articles:
+
+1. [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner)
+2. [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place)
+3. [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint)
+4. [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget)
+5. [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model)
+6. [SOAA 2026 (6): Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability)
+7. [SOAA 2026 (7): The default agent of 2027](/blog/soaa-2026-the-default-agent-of-2027)
+
+## Introduction
+
 A year in AI is like 10 years in other industries. I wanted to create a summary for myself of what happened in 2026 in artificial intelligence and where we are now. I had to narrow the research scope down twice to get something that I can digest. All in all, I decided to focus on AI agents. Even that topic is huge, and so much happened this year that I decided to write a whole series about it, called **"State of AI Agents: End of 2026"**. I will use the **"SOAA 2026"** shorthand in the titles of the series articles.
 
 In the series I will write about a few directions the industry is heading in. The most interesting finding for me was that agent harnesses are getting thinner. Vercel removed 80% of its agent's tools, and the agent performed better ([Vercel: We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). A report from December 2026 says that a prompt of about 200 words with a single bash tool beats the harnesses of the leading coding agents on frontier models ([Freehand](https://microsoft.github.io/FreeHand/)). Scaffolding that was necessary in 2024 matters less with each model generation, and most agent architectures boil down to a small core, which is a capable reasoning model running a tool loop inside a general harness.
@@ -36,3 +48,5 @@ The series will follow the life of a single agent run, from how the agent is bui
 The series will close with the default agent design that follows from these parts, the directions that extend it into 2027, and the questions we can't answer yet.
 
 See you in the first article of the series!
+
+Next: [SOAA 2026 (1): The harness is getting thinner](/blog/soaa-2026-harness-is-getting-thinner).

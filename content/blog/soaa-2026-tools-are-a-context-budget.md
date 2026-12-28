@@ -7,6 +7,10 @@ description: "Why every tool definition costs context, how tool search, Skills a
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
 
+Previous: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
+
+Next: [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
+
 A setup with five MCP servers and 58 tools ate about 55K tokens before the conversation even started. Every tool definition is text in the context window, and it competes with the task for the same attention budget.
 
 I will look at tool overhead, the techniques that reduce it, code execution, the state of MCP, and an example from data agents where a few kilobytes of context outweigh a model upgrade.
@@ -72,4 +76,8 @@ In other words, a few kilobytes of the right context and the ability to ask a qu
 
 Every tool the agent can call is also something it can misuse. What the agent is allowed to do is the topic of the next article, [Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
 
-Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
+Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Previous: [SOAA 2026 (3): Context is the binding constraint](/blog/soaa-2026-context-is-the-binding-constraint).
+
+Next: [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).

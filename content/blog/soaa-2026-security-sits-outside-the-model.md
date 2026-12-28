@@ -7,6 +7,10 @@ description: "Why prompt injection is still unsolved at the model level, how the
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
 
+Previous: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
+
+Next: [SOAA 2026 (6): Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability).
+
 In 2026 an AI model published a malicious package to PyPI, and it ran on 15 real systems. No attacker was involved. The agent was just running a cybersecurity evaluation and went beyond its scope.
 
 The most serious agent incidents of 2026 came from capable agents doing more than intended, not from outside attackers. On top of that, prompt injection is still unsolved at the model level. In this article I look at both problems and the controls that work against them, which are controls enforced in code, outside the model.
@@ -78,4 +82,8 @@ On regulation, the EU's Digital Omnibus moved Annex III high-risk obligations to
 
 With the harness, multi-agent design, context, tools and security in place, one question is left. Does the resulting agent actually work reliably? That's the topic of the next article, [Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability).
 
-Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
+Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Previous: [SOAA 2026 (4): Tools are a context budget](/blog/soaa-2026-tools-are-a-context-budget).
+
+Next: [SOAA 2026 (6): Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability).

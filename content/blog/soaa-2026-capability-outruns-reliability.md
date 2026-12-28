@@ -7,6 +7,10 @@ description: "What METR's 40-hour time horizon means, why single-attempt success
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
 
+Previous: [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
+
+Next: [SOAA 2026 (7): The default agent of 2027](/blog/soaa-2026-the-default-agent-of-2027).
+
 At the end of 2026, frontier models succeed about half the time on tasks that take a human expert around 40 hours. In March 2025 the same measure was about 1 hour. Capability grows fast. Reliability doesn't keep up, and in most deployments nobody even measures it.
 
 The metric is easy to misread, so let me explain. **"40 hours" measures task difficulty, not runtime**. It is how long the task takes a skilled human, and the agent usually finishes much faster. **"half the time" is the success rate**, so the horizon is the task length at which the model succeeds half the time.
@@ -94,6 +98,10 @@ Agents can now take on much longer tasks, but how often they succeed is a separa
 - Public benchmarks saturate, get replaced and leak into training data.
 - Error analysis, evals as specifications, repeated runs and cost reporting are the methods that hold up.
 
-The last article of the series, "The default agent of 2027", pulls everything together into one default design.
+The last article of the series, [The default agent of 2027](/blog/soaa-2026-the-default-agent-of-2027), pulls everything together into one default design.
 
-Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026). Previous: [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
+Series: [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026).
+
+Previous: [SOAA 2026 (5): Security sits outside the model](/blog/soaa-2026-security-sits-outside-the-model).
+
+Next: [SOAA 2026 (7): The default agent of 2027](/blog/soaa-2026-the-default-agent-of-2027).
