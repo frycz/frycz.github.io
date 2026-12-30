@@ -72,7 +72,7 @@ No study has measured what share of wrong queries run without errors, but the mo
 
 No study has tested non-SQL users on their own company data yet.
 
-- 20 SQL-literate professionals using a GPT-4o interface were 31% faster but answered 46% of queries correctly, against 64% with manual SQL (p = 0.08; the gap shrinks to 14 points if one timed-out session is left out) ([arXiv 2511.14718](https://arxiv.org/abs/2511.14718)).
+- 20 SQL-literate professionals using a GPT-4o interface were 31% faster but answered 46% of queries correctly, against 64% with manual SQL ([arXiv 2511.14718](https://arxiv.org/abs/2511.14718)).
 - At LinkedIn, 95% of surveyed users rated accuracy "passes" or better, while expert review found 53% correct or close ([arXiv 2507.14372](https://arxiv.org/abs/2507.14372v1)).
 - In a planted-error test with more than 100 business users, 5% caught all three real errors and 25% caught none; 74% said they had acted on a wrong AI number (vendor, [Databox](https://databox.com/research-reports/using-ai-you-dont-trust)).
 
