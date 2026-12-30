@@ -2,7 +2,7 @@
 title: "SOAA 2026 (6): Capability outruns reliability"
 date: "2026-12-27"
 slug: "soaa-2026-capability-outruns-reliability"
-description: "What METR's 40-hour time horizon means, why single-attempt success overstates reliability, why public benchmarks are a weak guide, and which evaluation methods hold up."
+description: "What METR's 40-hour time horizon means, why single-attempt success overstates reliability, why public benchmarks are a weak guide, and which evaluation methods are worth trusting."
 ---
 
 This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026) series.
@@ -15,7 +15,7 @@ At the end of 2026, frontier models succeed about half the time on tasks that ta
 
 The metric is easy to misread, so let me explain. **"40 hours" measures task difficulty, not runtime**. It is how long the task takes a skilled human, and the agent usually finishes much faster. **"half the time" is the success rate**, so the horizon is the task length at which the model succeeds half the time.
 
-In this article I look at why single-attempt success overstates reliability, why public benchmarks are a weak guide, and which evaluation methods hold up.
+In this article I look at why single-attempt success overstates reliability, why public benchmarks are a weak guide, and which evaluation methods are worth trusting.
 
 Many figures in this field are vendor-reported, relayed through secondary sources, or come from a single fresh preprint. I mark those inline, to show how much weight each one carries.
 
@@ -64,7 +64,7 @@ Public benchmarks age fast. They max out, get replaced or leak into training dat
 - Vals.ai archived Terminal-Bench 2.0 after Terminal-Bench 4.0 superseded it, and no longer runs it on new models ([Vals.ai](https://vals.ai/benchmarks/terminal-bench-2)).
 - Text-to-SQL leaderboards look nearly solved, with Spider 2.0-Snow near 96.7% and BIRD near 83% ([Count.co](https://count.co/ai/text-to-sql)), while on the interactive BIRD-Interact benchmark GPT-5 completed only 8.67% of tasks in conversational mode ([arXiv 2510.05318](https://arxiv.org/abs/2510.05318)).
 
-## Evaluation methods that hold up
+## Evaluation methods with solid evidence
 
 The methods with the strongest support are pretty plain:
 
@@ -96,7 +96,7 @@ Agents can now take on much longer tasks, but how often they succeed is a separa
 - Single-attempt success overstates reliability; pass^k falls fast with repeated runs.
 - Business value tracks reliability, and few teams feed production data back into their evals.
 - Public benchmarks saturate, get replaced and leak into training data.
-- Error analysis, evals as specifications, repeated runs and cost reporting are the methods that hold up.
+- Error analysis, evals as specifications, repeated runs and cost reporting are the best-supported methods.
 
 The last article of the series, [The default agent of 2027](/blog/soaa-2026-the-default-agent-of-2027), pulls everything together into one default design.
 
