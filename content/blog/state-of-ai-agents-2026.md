@@ -19,15 +19,15 @@ description: "A series on where AI agents stand at the end of 2026: how they are
 
 A year in AI is like 10 years in other industries. I wanted to create a summary for myself of what happened in 2026 in artificial intelligence and where we are now. I had to narrow the research scope down twice to get something that I can digest. All in all, I decided to focus on AI agents. Even that topic is huge, and so much happened this year that I decided to write a whole series about it, called **"State of AI Agents: End of 2026"**. I will use the **"SOAA 2026"** shorthand in the titles of the series articles.
 
-In the series I will write about a few directions the industry is heading in. The most interesting finding for me was that agent harnesses are getting thinner. Vercel removed 80% of its agent's tools, and the agent performed better ([Vercel: We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). A report from December 2026 says that a prompt of about 200 words with a single bash tool beats the harnesses of the leading coding agents on frontier models ([Freehand](https://microsoft.github.io/FreeHand/)). Scaffolding that was necessary in 2024 matters less with each model generation, and most agent architectures boil down to a small core, which is a capable reasoning model running a tool loop inside a general harness.
+In the series I will write about a few directions the industry is heading in. The most interesting finding for me was that agent harnesses are getting thinner. Vercel removed 80% of its agent's tools, and the agent performed better ([Vercel: We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). A report from December 2026 says that a prompt of about 200 words with a single bash tool beats the harnesses of the leading coding agents on frontier models ([Freehand](https://microsoft.github.io/FreeHand/)). Scaffolding that was necessary in 2024 gets less and less important with each model generation, and most agent architectures are becoming a small core, which is **a capable reasoning model running a tool loop inside a general harness**.
 
 ## Why a snapshot
 
-Agent engineering moves faster than anyone can document it. Advice from 2024 on orchestration, frameworks and tool design is partly outdated, and vendor guides from 2025 already carry "out-of-date" notices. On top of that, there's more and more to read, such as benchmark results, product announcements, surveys and preprints, and many of them are vendor-run or relayed through secondary sources. Most likely, the series itself will be outdated in a couple of months, or at least will require a follow-up.
+Agent engineering moves faster than anyone can document it. Advice from 2024 on orchestration, frameworks and tool design is partly outdated, and vendor guides from 2025 already have "out-of-date" notices. On top of that, there's more and more to read, like benchmark results, product announcements, surveys and preprints. Most likely, the series itself will be outdated in a couple of months, or at least will require a follow-up.
 
 ## Where we are now
 
-By the end of 2026, the agent loop is basically a commodity. Labs ship it as a product and retrain their models around it. The engineering that decides whether an agent actually works happens around the loop:
+By the end of 2026, the agent loop is basically a commodity. Labs ship it as a product and retrain their models around it. The engineering that makes an agent actually work is done around the loop:
 
 - What enters the context window at each step.
 - What the agent is allowed to change.
@@ -38,14 +38,14 @@ Every article in the series will discuss one or more of these points.
 
 ## What the series will cover
 
-The series will follow the life of a single agent run, from how the agent is built to whether you can trust what it produces:
+The series will go over the cycle of a single agent run, from how the agent is built to whether you can trust what it outputs:
 
 - **How agents are built**: the plain agent loop, the harness around the model, and how work is split when several agents take part.
 - **What agents see**: context engineering, memory, retrieval, procedural knowledge in files, and tools as a cost on the same context budget.
 - **What agents are allowed to do**: prompt injection, agents that exceed their scope, controls enforced outside the model, and agent identity.
-- **Whether agents work**: capability versus reliability, repeated-run metrics, benchmarks and evaluation practice.
+- **Whether agents work**: capability vs reliability, repeated-run metrics, benchmarks and evaluation practice.
 
-The series will close with the default agent design that follows from these parts, the directions that extend it into 2027, and the questions we can't answer yet.
+The series will close with the default agent design prepared according to what was discovered, the directions that extend this design into 2027, and I will also list some questions we can't answer yet.
 
 See you in the first article of the series!
 
