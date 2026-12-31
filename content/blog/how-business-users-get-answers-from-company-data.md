@@ -78,7 +78,7 @@ No study has tested non-SQL users on their own company data yet.
 
 ### Data quality ranks first
 
-BARC's 2026 survey (1,579 respondents) ranks data quality management as number one priority for five years in a row ([BARC](https://barc.com/news/barc-publishes-the-data-bi-and-analytics-trend-monitor-2026/)). Gartner expected that organisations would abandon 60% of AI projects not backed by AI-ready data in 2026 ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk)). 49% of 1,400 leaders point at data quality as the top factor for successful agentic AI scaling (vendor, [Alteryx](https://smartling.alteryx.com/about-us/newsroom/press-release/new-alteryx-research-highlights-trust-and-data-as-keys-to-scaling-ai-pilots)).
+BARC's 2026 survey (1,579 respondents) ranks data quality as number one priority 5th year in a row ([BARC](https://barc.com/news/barc-publishes-the-data-bi-and-analytics-trend-monitor-2026/)). Gartner expected that organisations would abandon 60% of AI projects not backed by AI-ready data in 2026 ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk)). 49% of 1,400 leaders point at data quality as the top factor for successful agentic AI scaling (vendor, [Alteryx](https://smartling.alteryx.com/about-us/newsroom/press-release/new-alteryx-research-highlights-trust-and-data-as-keys-to-scaling-ai-pilots)).
 
 ### Security and governance rank second
 
