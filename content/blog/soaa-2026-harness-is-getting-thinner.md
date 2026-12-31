@@ -9,7 +9,7 @@ This article is part of the [State of AI Agents: End of 2026](/blog/state-of-ai-
 
 Next: [SOAA 2026 (2): Reads in parallel, writes in one place](/blog/soaa-2026-reads-in-parallel-writes-in-one-place).
 
-Vercel removed 80% of its agent's tools, and the agent performed better ([We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). At the end of 2026, that doesn't surprise anyone anymore. Agent architecture has become on a small core, which is one capable reasoning model running a tool loop inside a general harness. The scaffolding around that core gets smaller with every new model generation.
+Vercel removed 80% of its agent's tools, and the agent performed better ([We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools)). At the end of 2026, that doesn't surprise anyone anymore. Agent architecture has become a small core, which is one capable reasoning model running a tool loop inside a general harness. The scaffolding around that core gets smaller with every new model generation.
 
 I will look at why the harness is getting thinner, and at what remains when it is reduced to its essentials.
 
@@ -17,7 +17,7 @@ Many figures in this field are vendor-reported, relayed through secondary source
 
 ## What a harness is
 
-The harness is everything around the model - the loop, tools, the prompt, context management, permissions and stop conditions. Through 2024 and 2025 the harness was the plase where most agent engineering was done, because models needed a lot of guidance to finish multi-step work. In 2026, models need a lot less of it.
+The harness is everything around the model - the loop, tools, the prompt, context management, permissions and stop conditions. Through 2024 and 2025 the harness was the place where most agent engineering was done, because models needed a lot of guidance to finish multi-step work. In 2026, models need a lot less of it.
 
 ## The bitter lesson for harnesses
 
