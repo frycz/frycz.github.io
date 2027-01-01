@@ -1,11 +1,11 @@
 ---
-title: "How business users get answers from company data (2026)"
+title: "AI data agents adoption still is low"
 date: "2026-12-26"
 slug: "how-business-users-get-answers-from-company-data"
 description: "Business users still get answers from dashboards, the data team and spreadsheets. AI data tools score 84% on clean benchmarks but 9 to 30% on warehouse-style tasks, and most errors come from missing business context, not the model."
 ---
 
-I've been playing with AI agents a lot lately, trying to figure out where the industry is right now ([State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026)) and how agents help companies automate their processes. It was a real eye-opener to dig through research papers and surveys and see how low the adoption of AI agents still is. The most obvious reason is that **non-technical users just don't trust the outputs**. What surprised me even more was where the mistakes come from. Turns out they mostly come neither from the LLM nor from the harness, but from **missing business context and definitions**.
+I've been playing with AI agents a lot lately, trying to figure out where the industry is right now ([State of AI Agents: End of 2026](/blog/state-of-ai-agents-2026)) and how agents help companies automate their processes. It was a real eye-opener to dig through research papers and surveys and see how low the adoption of AI data agents still is. The most obvious reason is that **non-technical users just don't trust the outputs**. What surprised me even more was where the mistakes come from. Turns out they mostly come neither from the LLM nor from the harness, but from **missing business context and definitions**.
 
 ## TL;DR
 
