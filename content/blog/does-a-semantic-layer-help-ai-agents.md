@@ -1,5 +1,5 @@
 ---
-title: "Eval: How context layers help AI agents write SQL?"
+title: "Eval: How context layers help AI agents write SQL"
 date: "2026-12-18"
 slug: "does-a-semantic-layer-help-ai-agents"
 description: "I tested four tiers of documentation on an AI agent writing SQL: 23% correct with the schema alone, 87% with full documentation, over 432 runs of Claude Haiku 4.5."
