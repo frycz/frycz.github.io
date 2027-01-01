@@ -1,0 +1,42 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+// A post or a project: the same page as the markdown viewer, with the site's bar on top.
+// The contents rail is a column of the layout rather than something floated into the margin,
+// so it is a sibling of the text column. src/scripts/article.js brings the page to life: it
+// mounts md-reader, shows the rail once there is something to list, and runs the switch.
+//
+// The way back out of an article is offered twice: once under the title, for a reader who has
+// not started yet, and once at the end, where a reader who finished actually is.
+const { seo, html, title, date, backTo, backLabel } = Astro.props;
+---
+
+<BaseLayout seo={seo}>
+  <SiteHeader />
+
+  <div class="mdr-layout" data-toc="on">
+    <main class="mdr-main" id="content" role="main">
+      <Header title={title} date={date}>
+        <p class="header-nav"><a href={backTo}>← {backLabel}</a></p>
+      </Header>
+      <article class="markdown-body" set:html={html} />
+      <nav class="article-nav"><a href={backTo}>← {backLabel}</a></nav>
+    </main>
+
+    <aside class="mdr-toc" id="toc" hidden aria-label="Contents">
+      <div class="mdr-toc-head">Contents</div>
+      <nav class="mdr-toc-list"></nav>
+    </aside>
+
+    <Footer />
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountArticle } from "../scripts/article.js";
+
+  mountArticle();
+</script>

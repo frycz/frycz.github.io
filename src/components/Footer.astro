@@ -1,0 +1,14 @@
+---
+import { buildDate } from "../lib/content.js";
+
+const currentYear = new Date().getFullYear();
+---
+
+<!-- The inner row carries the width, so the footer lines up with the text column above it the
+     same way md-reader lines up everything else in that column. -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer-row">
+    <p class="muted">© {currentYear} Adam Sawicki</p>
+    <p class="muted build-date">{`Build: ${buildDate}`}</p>
+  </div>
+</footer>

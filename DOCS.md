@@ -1,12 +1,12 @@
 # Adam's Portfolio & Blog
 
-A minimal, fast portfolio website with blog built using Gatsby.js. Features a clean monospace design with dark/light theme support.
+A minimal, fast portfolio website with blog built using Astro. Features a clean monospace design with dark/light theme support.
 
 ## Features
 
 - 📝 Blog with Markdown support
 - 🌓 Dark/Light theme toggle with localStorage persistence
-- ⚡ Fast static site generation with Gatsby
+- ⚡ Fast static site generation with Astro
 - 🎨 Minimal, text-first design with monospace fonts
 - 📱 Responsive and accessible
 - 🚀 Automated deployment to GitHub Pages
@@ -16,30 +16,29 @@ A minimal, fast portfolio website with blog built using Gatsby.js. Features a cl
 ```
 .
 ├── content/
-│   └── blog/              # Blog posts in Markdown
+│   ├── blog/                  # Blog posts in Markdown
+│   └── projects/              # Project pages in Markdown
+├── public/                    # Files served as they are (robots.txt, images, redirects)
 ├── src/
-│   ├── components/        # React components
-│   │   ├── Layout.js      # Main layout wrapper
-│   │   ├── Header.js      # Site header
-│   │   ├── Footer.js      # Site footer
-│   │   └── ThemeToggle.js # Theme switcher
-│   ├── pages/             # Gatsby pages
-│   │   ├── index.js       # Homepage
-│   │   └── blog.js        # Blog listing page
-│   ├── styles/            # Global styles
-│   │   └── global.css     # CSS with theme variables
-│   └── templates/         # Page templates
-│       └── blog-post.js   # Blog post template
-├── gatsby-config.js       # Gatsby configuration
-├── gatsby-node.js         # Dynamic page creation
-└── package.json           # Dependencies and scripts
+│   ├── components/            # Astro components: bar, page title, footer, SEO tags
+│   ├── layouts/
+│   │   ├── BaseLayout.astro   # The document: head, theme bootstrap, global styles
+│   │   ├── PageLayout.astro   # Every page that is not an article
+│   │   └── ArticleLayout.astro # Posts and projects, with the contents rail
+│   ├── lib/                   # Site identity, reader settings, dates and excerpts
+│   ├── pages/                 # One file per route, including blog/[slug] and projects/[slug]
+│   ├── scripts/article.js     # The article page in the browser: md-reader and the rail
+│   ├── styles/global.css      # CSS on top of md-reader's stylesheets
+│   └── content.config.js      # The blog and projects collections
+├── astro.config.mjs           # Astro configuration
+└── package.json               # Dependencies and scripts
 ```
 
 ## Setup
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.12+ and npm
 
 ### Installation
 
@@ -50,22 +49,23 @@ npm install
 
 2. Start the development server:
 ```bash
-npm run develop
+npm run dev
 ```
 
-The site will be available at `http://localhost:8000`
+The site will be available at `http://localhost:9000`
 
 ## Available Scripts
 
-- `npm run develop` - Start development server
-- `npm run build` - Build for production
-- `npm run serve` - Serve production build locally. Build first!!!
-- `npm run clean` - Clean Gatsby cache
-- `npm run deploy` - Build and deploy to GitHub Pages (manual). After pushing to the repo, the page should be published automatically.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production into `dist/`
+- `npm run serve` - Serve the production build locally on port 9000. Build first!!!
+- `npm run clean` - Remove the build and Astro's caches
+- `npm test` - Run the unit tests (Vitest)
+- `npm run test:e2e` - Build, serve and run the end-to-end tests (Playwright)
 
 ## Deployment to GitHub Pages
 
-### Automatic Deployment (Recommended)
+### Automatic Deployment
 
 The site automatically deploys to GitHub Pages when you push to the `master` branch using GitHub Actions.
 
@@ -75,15 +75,7 @@ The site automatically deploys to GitHub Pages when you push to the `master` bra
 2. Set the source to the `gh-pages` branch
 3. Push to `master` branch - the workflow will automatically build and deploy
 
-### Manual Deployment
-
-You can also deploy manually:
-
-```bash
-npm run deploy
-```
-
-This builds the site and pushes it to the `gh-pages` branch.
+See [README.md](README.md) for the full publishing runbook.
 
 ## Adding Blog Posts
 
@@ -99,7 +91,7 @@ slug: "your-post-slug"
 Your content here...
 ```
 
-The post will automatically appear on the blog page and be accessible at `/blog/your-post-slug`.
+The post will automatically appear on the blog page and be accessible at `/blog/your-post-slug/`. Files whose name starts with `_` are drafts and are not published.
 
 ## Articles Synced From Another Repository
 
@@ -124,9 +116,9 @@ These are folded away in the browser by `md-reader`, so a long block of definiti
 ### Update Personal Information
 
 Edit the following files:
-- [src/pages/index.js](src/pages/index.js) - Update work experience and projects
-- [gatsby-config.js](gatsby-config.js) - Update site metadata
-- [src/components/Footer.js](src/components/Footer.js) - Update footer text
+- [src/pages/index.astro](src/pages/index.astro) - Update work experience and projects
+- [src/lib/site.mjs](src/lib/site.mjs) - Update site metadata
+- [src/components/Footer.astro](src/components/Footer.astro) - Update footer text
 
 ### Modify Styles
 

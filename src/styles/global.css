@@ -121,7 +121,7 @@ a:hover {
   --bar-pad-end: 0px;
 }
 
-/* Only once the page has settled, and for the same reason the rail is: see Article.js. */
+/* Only once the page has settled, and for the same reason the rail is: see src/scripts/article.js. */
 .site-header.toc-animated {
   transition: grid-template-columns 220ms ease;
 }
@@ -262,7 +262,7 @@ a:focus-visible {
 }
 
 /* A page with no rail at all — every page here that is not an article — must not leave the
-   rail's column behind as an empty gutter. This is what lets Layout.js say nothing about it. */
+   rail's column behind as an empty gutter. This is what lets PageLayout.astro say nothing about it. */
 .mdr-layout:not(:has(> .mdr-toc:not([hidden]))) {
   --rail: 0px;
 }
@@ -278,7 +278,7 @@ a:focus-visible {
   overflow-x: hidden;
 }
 
-/* Only once the page has settled: see the note in Article.js about what moves on load. */
+/* Only once the page has settled: see the note in src/scripts/article.js about what moves on load. */
 .mdr-layout.toc-animated {
   transition: grid-template-columns 220ms ease;
 }
@@ -353,14 +353,14 @@ a:focus-visible {
     --rail: 0px;
   }
 
-  /* Until Article.js has measured the window there is no .toc-panel, and a rail left in a
+  /* Until src/scripts/article.js has measured the window there is no .toc-panel, and a rail left in a
      column that has closed to nothing would stand there as a sliver. */
   .mdr-layout:not(.toc-panel) > .mdr-toc {
     display: none;
   }
 }
 
-/* Article.js adds .toc-panel once it has measured the window, so the sheet never applies to a
+/* src/scripts/article.js adds .toc-panel once it has measured the window, so the sheet never applies to a
    first paint that has not been measured yet.
 
    The rail keeps its zero-width column throughout — the sheet is positioned out of flow, so

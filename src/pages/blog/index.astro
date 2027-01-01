@@ -1,0 +1,23 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { excerpt, formatDate, sortedCollection } from "../../lib/content.js";
+
+const posts = await sortedCollection("blog");
+const subtitle = "Thoughts on software development and technology.";
+---
+
+<PageLayout seo={{ title: "Blog", description: subtitle }} title="Blog" subtitle={subtitle} back>
+  <section>
+    <ul class="blog-list">
+      {posts.map((post) => (
+        <li>
+          <h3 class="blog-post-title">
+            <a href={`/blog/${post.data.slug}/`}>{post.data.title}</a>
+          </h3>
+          <p class="blog-post-meta muted">{formatDate(post.data.date)}</p>
+          <p class="blog-post-excerpt">{excerpt(post, 200)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>

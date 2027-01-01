@@ -10,7 +10,7 @@ Never edit anything inside `node_modules`, and stop the human if they are about 
 
 A change to `md-reader` is not finished when it works locally. It must be committed and pushed in the `md-reader` repository first, then pinned here with `npm install github:frycz/md-reader`, then installed with `npm ci` so the local tree matches what CI will get. The updated `package-lock.json` has to be committed with the change.
 
-After any `npm ci`, run `npm run clean` and stop any `gatsby serve` still holding port 9000 before judging the result. `npm ci` does not touch `public/`, so the previous build survives it, and a leftover server keeps serving that build. Both will show the old behaviour and make a working fix look broken.
+After any `npm ci`, run `npm run clean` and stop any `astro preview` still holding port 9000 before judging the result. `npm ci` does not touch `dist/`, so the previous build survives it, and a leftover server keeps serving that build. Both will show the old behaviour and make a working fix look broken. Astro moves `astro preview` to the background when it detects an AI agent, so check `npx astro preview status` too, and pass `--ignore-lock` to keep a server in the foreground.
 
 Before any push, check that the browser console is clean on a real article page under `npm run build && npm run serve`. The development server is not evidence: it does not use the same build, and the failures that reach production tend to show up only in the production one.
 

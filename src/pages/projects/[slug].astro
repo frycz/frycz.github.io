@@ -1,0 +1,25 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { excerpt, formatDate, sortedCollection } from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const projects = await sortedCollection("projects");
+  return projects.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, date, description } = project.data;
+
+// The project's own description when it has one — it was written for a reader, and the excerpt
+// is only the first 160 characters of the page, which rarely says what the project is about.
+const seo = { title, description: description || excerpt(project), article: { date } };
+---
+
+<ArticleLayout
+  seo={seo}
+  html={project.rendered.html}
+  title={title}
+  date={formatDate(date)}
+  backTo="/projects/"
+  backLabel="Back to all projects"
+/>

@@ -1,0 +1,25 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { excerpt, formatDate, sortedCollection } from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const posts = await sortedCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, date, description } = post.data;
+
+// The post's own description when it has one — it was written for a reader, and the excerpt
+// is only the first 160 characters of the article, which rarely says what the post is about.
+const seo = { title, description: description || excerpt(post), article: { date } };
+---
+
+<ArticleLayout
+  seo={seo}
+  html={post.rendered.html}
+  title={title}
+  date={formatDate(date)}
+  backTo="/blog/"
+  backLabel="Back to all posts"
+/>

@@ -1,8 +1,10 @@
 const { test, expect } = require("@playwright/test");
 
+// Pages are visited at the address the site publishes, with the trailing slash. GitHub Pages
+// redirects the address without it, the local preview server does not.
 // This post has headings, several code fences and a mermaid diagram, so it exercises the
 // whole reading layer.
-const POST = "/blog/triangle-of-success";
+const POST = "/blog/triangle-of-success/";
 
 test.describe("Article reader", () => {
   test("the contents rail lists the post's headings", async ({ page }) => {
@@ -201,7 +203,7 @@ test.describe("Contents on a narrow screen", () => {
 // A synced article: its code blocks carry region markers that the markdown renderer knows nothing
 // about, so the folds are made in the browser.
 test.describe("Folded code regions", () => {
-  const POST_WITH_REGIONS = "/blog/modular-agents-architecture";
+  const POST_WITH_REGIONS = "/blog/modular-agents-architecture/";
   const folded = ".code-block:has(details.code-region)";
 
   test("a block with region markers arrives folded", async ({ page }) => {

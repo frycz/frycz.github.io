@@ -1,0 +1,14 @@
+---
+// The page's own title block, at the top of the text column. The site identity and the way
+// home live in the bar above it, so this is only about the page: its title, what it is, and
+// when it was written.
+const { title, subtitle, date } = Astro.props;
+---
+
+<header class="page-head">
+  <h1>{title}</h1>
+  {subtitle && <p class="muted">{subtitle}</p>}
+  {date && <p class="muted small">{date}</p>}
+  <slot />
+  <hr />
+</header>

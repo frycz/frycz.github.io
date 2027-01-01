@@ -20,10 +20,12 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: "npm run build && npm run serve",
+    // --ignore-lock keeps the preview server in the foreground, where Playwright can own it.
+    // Without it, Astro moves the server to the background when it detects an AI agent, and
+    // Playwright sees the command exit.
+    command: "npm run build && npm run serve -- --ignore-lock",
     url: "http://localhost:9000",
     reuseExistingServer: !process.env.CI,
-    // A full Gatsby build, and one of the posts is long enough to make it several minutes.
-    timeout: 480000,
+    timeout: 120000,
   },
 });

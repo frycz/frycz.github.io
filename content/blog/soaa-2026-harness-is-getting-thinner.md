@@ -67,7 +67,7 @@ The plain loop isn't the answer to everything, though. For narrow, high-volume a
 
 Both Anthropic and OpenAI ship their coding-agent harness as their general agent runtime. Anthropic has the Claude Agent SDK. OpenAI has the Agents API, a hosted Codex harness with compaction, sessions, MCP and webhooks, which sits next to the self-run Agents SDK and the bare Responses API ([OpenAI](https://developers.openai.com/api/docs/guides/agents-api/architecture)).
 
-Coding agents became the reference architecture because coding is where agents first ran long, unattended tasks against a verifiable outcome. From there, the same harness spread to research, data and operations work.
+Coding agents became the reference architecture because coding was a use case where agents first ran long, unattended tasks against a verifiable outcome. From there, the same harness spread to research, data and operations work.
 
 ## The model layer
 

@@ -1,0 +1,33 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+// Every page that is not an article: the same bar and the same text column as an article has,
+// without the contents rail. The grid leaves out the rail column when nothing is in it, so
+// there is no empty gutter to account for here.
+//
+// `back` is the way back to the main page under the title, for the pages one level down.
+const { seo, title, subtitle, date, back = false } = Astro.props;
+---
+
+<BaseLayout seo={seo}>
+  <SiteHeader />
+
+  <div class="mdr-layout">
+    <main class="mdr-main" id="content" role="main">
+      <Header title={title || "Adam Sawicki — AI Engineer"} subtitle={subtitle} date={date}>
+        {back && (
+          <p class="header-nav">
+            <a href="/">← Back to main page</a>
+          </p>
+        )}
+      </Header>
+
+      <slot />
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

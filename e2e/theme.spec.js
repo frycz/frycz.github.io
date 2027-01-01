@@ -98,7 +98,7 @@ test.describe("Theme toggle", () => {
 
     // The inline bootstrap script runs before the body, so the attribute is already there
     // when the DOM is first readable, not only after the bundles hydrate.
-    await page.goto("/blog", { waitUntil: "commit" });
+    await page.goto("/blog/", { waitUntil: "commit" });
     await page.waitForFunction(() => !!document.documentElement.dataset.theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
@@ -111,7 +111,7 @@ test.describe("Theme toggle", () => {
   // The reading font is the prose font and only the prose font. The rail, like the rest of the
   // chrome, keeps the UI font, which is what tells a reader it is not part of the article.
   test("prose is set in the reading font and the contents rail is not", async ({ page }) => {
-    await page.goto("/blog/triangle-of-success");
+    await page.goto("/blog/triangle-of-success/");
 
     const family = (sel) =>
       page.locator(sel).first().evaluate((el) => getComputedStyle(el).fontFamily.split(",")[0]);
@@ -126,7 +126,7 @@ test.describe("Theme toggle", () => {
 
   // Closing the rail is the reader's call, and the text recentres on the space it leaves.
   test("the floating contents button opens and closes the rail", async ({ page }) => {
-    await page.goto("/blog/triangle-of-success");
+    await page.goto("/blog/triangle-of-success/");
 
     const button = page.getByRole("button", { name: /toggle table of contents/i });
     const rail = page.locator(".mdr-toc");
@@ -157,14 +157,14 @@ test.describe("Theme toggle", () => {
 
   // A page with no headings worth listing has no rail, and so has no button for one either.
   test("a page without a rail is not offered the button", async ({ page }) => {
-    await page.goto("/blog");
+    await page.goto("/blog/");
     await expect(page.getByRole("button", { name: /toggle table of contents/i })).toHaveCount(0);
   });
 
   // The rail is a column of the layout, not something floated into the margin, so it sits
   // beside the prose at any width rather than over it.
   test("the contents rail takes its own space next to the text column", async ({ page }) => {
-    await page.goto("/blog/triangle-of-success");
+    await page.goto("/blog/triangle-of-success/");
 
     const rail = page.locator(".mdr-toc");
     await expect(rail).toBeVisible();

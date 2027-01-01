@@ -1,6 +1,6 @@
-# Gatsby
-.cache/
-public/
+# Astro
+dist/
+.astro/
 node_modules/
 
 # Logs

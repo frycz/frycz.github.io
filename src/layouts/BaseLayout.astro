@@ -1,0 +1,33 @@
+---
+import { themeBootstrap } from "md-reader";
+import { SETTINGS_KEY } from "../lib/reader-settings.js";
+import Seo from "../components/Seo.astro";
+import "../styles/global.css";
+
+// The document every page shares. Props go straight to Seo; a page that is not meant to be
+// indexed (the 404) passes rawTitle and gets a bare title instead of the full set of tags.
+const { seo = {} } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <Seo {...seo} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Adam Sawicki" href="/rss.xml" />
+    <script
+      is:inline
+      src="https://cdn.counter.dev/script.js"
+      data-id="a4bffa24-a702-4959-9a55-3b0242c17b42"
+      data-utcoffset="1"
+      async></script>
+    <!-- Blocking, so a saved theme is on the document before the first paint. Without it every
+         visitor who chose a non-default theme sees a flash of the other one. -->
+    <script is:inline set:html={themeBootstrap(SETTINGS_KEY)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

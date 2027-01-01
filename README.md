@@ -8,13 +8,12 @@ For everything else — project layout, writing posts, styling, synced articles 
 
 Pushing to `master` is the deploy.
 
-[.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on every push to `master`, does `npm ci`, then `npm run build`, then pushes `public/` to the `gh-pages` branch.
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on every push to `master`, does `npm ci`, then `npm run build`, then pushes `dist/` to the `gh-pages` branch.
 
 GitHub Pages serves the `gh-pages` branch.
 
-There is also `npm run deploy`, which builds locally and pushes straight to `gh-pages`.
-Avoid it.
-It publishes whatever is in your `node_modules` instead of what the lockfile says, which is exactly the failure described below.
+There is no way to publish from this machine, and that is on purpose.
+A local publish would ship whatever is in your `node_modules` instead of what the lockfile says, which is exactly the failure described below.
 
 ## The one rule
 
@@ -91,7 +90,7 @@ npm ci
 This is the step that matters.
 It throws away `node_modules` and rebuilds it from `package-lock.json`, which erases any hand-copied files and puts you on the same code as CI.
 
-4. Rebuild from a clean cache, because Gatsby will otherwise reuse the old dependency.
+4. Clear the last build and Astro's caches, so nothing built against the old dependency survives.
 
 ```bash
 npm run clean
@@ -104,20 +103,23 @@ A pin bump that is not committed does not reach CI.
 
 ## Two things that will fool you after a dependency change
 
-A stale `public/`.
+A stale `dist/`.
 `npm ci` changes `node_modules`, and nothing else.
-It does not touch `public/`, so the last build is still sitting there, built against the old dependency.
+It does not touch `dist/`, so the last build is still sitting there, built against the old dependency.
 Open it and you will see the bug you just fixed and conclude the fix failed.
 Run `npm run clean` before you believe anything.
 
-A stale `gatsby serve`.
-If a server from an earlier session is still on port 9000, it is serving that stale `public/`.
+A stale `astro preview`.
+If a server from an earlier session is still on port 9000, it is serving that stale `dist/`.
 Worse, `playwright.config.js` sets `reuseExistingServer`, so `npm run test:e2e` will attach to it instead of building, and report a green run against the old code.
 Check and kill it first.
 
 ```bash
 lsof -ti :9000 | xargs kill
 ```
+
+Astro can also run the preview server in the background, and it does so on its own when it detects an AI agent.
+`npx astro preview status` shows such a server and `npx astro preview stop` stops it.
 
 ## Before any push, ask
 
@@ -151,19 +153,14 @@ grep -n 'md-reader.git#' package-lock.json
 If those two commit hashes differ, the pin is behind and that is your bug.
 
 If you want to confirm it in the deployed code, know where to look.
-`md-reader` is bundled into the `commons-*.js` chunk, not into the `component---*.js` chunk for the page.
-The page's own chunk holds only the call site, so its content and its filename do not change when a dependency does.
-`commons-*.js` is not referenced from the page HTML either, because the webpack runtime loads it from a chunk map.
-The practical way to find it is the browser: open a live article, DevTools, Network, filter by JS, and search inside `commons-*.js` for the symbol the error names.
+`md-reader` is split across several chunks in `/_astro/`.
+The article script (`ArticleLayout.astro_astro_type_script_*.js`) holds the reader itself, `reader-settings.*.js` holds the settings store, and mermaid and its diagram types come in chunks of their own that load only when a post has a diagram.
+The practical way to find the right one is the browser: open a live article, DevTools, Network, filter by JS, and search the `_astro` files for the symbol the error names.
 
 The same holds locally. After a build, grep the whole directory rather than one chunk.
 
 ```bash
-grep -l 'the-symbol' public/*.js
+grep -l 'the-symbol' dist/_astro/*.js
 ```
-
-React hydration errors (`#418`, `#423`, `#425`) on a page are usually a symptom, not the cause.
-An exception thrown inside a component effect makes React abandon hydration and report these.
-Find the real exception in the console first and fix that.
 
 `ERR_BLOCKED_BY_CLIENT` on `cdn.counter.dev` is an ad blocker, not a bug.

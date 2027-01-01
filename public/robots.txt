@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frycz.dev/sitemap-index.xml
