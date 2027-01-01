@@ -1,5 +1,5 @@
 ---
-title: "AI data agents adoption still is low"
+title: "AI data agents adoption is still low"
 date: "2026-12-26"
 slug: "how-business-users-get-answers-from-company-data"
 description: "Business users still get answers from dashboards, the data team and spreadsheets. AI data tools score 84% on clean benchmarks but 9 to 30% on warehouse-style tasks, and most errors come from missing business context, not the model."
