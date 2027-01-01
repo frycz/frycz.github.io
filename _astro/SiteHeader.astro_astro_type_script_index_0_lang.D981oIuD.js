@@ -1,0 +1,1 @@
+import{i,n,o,r,s,t}from"./reader-settings.Y8QOMsZ3.js";var a=document.querySelector(`.theme-toggle`),e=null,c=i=>{e=i,a.setAttribute(`aria-pressed`,String(e===`dark`))};n(),c(s()),o(()=>{t().theme===`system`&&c(s())}),r(()=>c(s())),a.addEventListener(`click`,()=>i({theme:e===`dark`?`light`:`dark`}));
