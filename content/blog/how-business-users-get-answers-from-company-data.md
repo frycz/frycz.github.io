@@ -122,7 +122,7 @@ LinkedIn's query fixer raised compile success from 76% to 96% but didn't move an
 
 ## 6. Summary
 
-Business users still get their answers from dashboards, the data team and spreadsheets. AI tools for data questions show up in many pilots but almost never in day-to-day work. The model isn't really the problem. Most wrong answers come from questions the AI doesn't read the way the business means them, and those answers look just as legit as the right ones.
+Business users still get their answers from dashboards, the data team and spreadsheets. AI tools for data questions show up in many pilots but almost never in day-to-day work. The model isn't really the problem. Most wrong answers come from questions the AI doesn't read the way the business means them, and those answers look legit.
 
 So what makes an AI data tool that business users can actually rely on? We have six things:
 
