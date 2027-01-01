@@ -9,7 +9,7 @@ This is the last article of the [State of AI Agents: End of 2026](/blog/state-of
 
 Previous: [SOAA 2026 (6): Capability outruns reliability](/blog/soaa-2026-capability-outruns-reliability).
 
-The agent loop is a commodity at the end of 2026. Labs ship it as a product and retrain their models around it. The engineering that decides whether an agent actually works is outside the loop. It's about what enters the context, what the agent may change, under which identity it acts, and how the result is verified.
+The agent loop is a commodity at the end of 2026. Labs ship it as a product and retrain models around it. The actual engineering is done outside the loop - it's about what enters the context, what the agent may change, under which identity it acts, and how the result is verified.
 
 In this article I pull the previous articles together into one default design and list the directions that extend it.
 
